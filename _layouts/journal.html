@@ -10,7 +10,15 @@ main{padding:55px 0}h1,h2{line-height:1.27;letter-spacing:-.035em}h1{font-size:c
 small,.entry div{color:#526784}.entry{display:block;padding:26px 0;border-top:1px solid #d6dfeb}.entry h2{margin:5px 0 12px}
 img{max-width:100%;height:auto}pre,table{display:block;overflow:auto}pre{background:#10223b;color:white;padding:18px;border-radius:12px}
 blockquote{border-left:3px solid #48a2dc;padding-left:16px;margin-left:0}td,th{padding:6px;border-bottom:1px solid #ccd}
+.topics{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 28px}
+.topics a,.tag{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;text-decoration:none;background:#edf4fc;color:#184b7f;padding:7px 16px;border-radius:30px}
+.topics span{opacity:.8;font-size:13px}
+.topics a[aria-current],.topics a:hover,.tag:hover{background:#112c49;color:white}
+.tag{margin:0 14px 20px 0}small strong{color:#1167a7}
 </style><header><nav><a href="{{ '/' | relative_url }}">HJY</a><a href="{{ '/' | relative_url }}#research">Research</a><a href="{{ '/blog/' | relative_url }}">Blog</a></nav></header>
-<main>{% if page.collection == "notes" %}<small>{{ page.date | date: "%Y.%m.%d" }}</small>{% endif %}
+<main>{% if page.collection == "notes" %}
+{% for item in site.data.topics %}{% if item.name == page.topic %}
+<a class="tag" href="{{ '/blog/topic/' | append: item.id | append: '/' | relative_url }}">{{ item.name }}</a>
+{% endif %}{% endfor %}<small>{{ page.date | date: "%Y.%m.%d" }}</small>{% endif %}
 <h1>{{ page.title | escape }}</h1>{{ content }}
 {% if page.collection == "notes" %}<p><a href="{{ '/blog/' | relative_url }}">← 전체 글</a></p>{% endif %}</main></html>

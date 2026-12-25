@@ -1,0 +1,10 @@
+- id: orbit
+  name: 궤도역학
+- id: attitude
+  name: 자세추정·제어
+- id: robotics
+  name: 우주로봇·포획
+- id: simulation
+  name: 모델링·시뮬레이션
+- id: onboard
+  name: 탑재 소프트웨어

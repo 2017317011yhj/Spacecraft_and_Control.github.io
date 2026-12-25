@@ -1,0 +1,18 @@
+{% assign entries = site.notes | sort: "date" | reverse %}
+<div class="topics" role="navigation" aria-label="글 주제">
+<a {% unless page.topic %}aria-current="page"{% endunless %} href="{{ '/blog/' | relative_url }}">전체 글 <span>{{ entries.size }}</span></a>
+{% for item in site.data.topics %}
+{% assign subset = entries | where: 'topic', item.name %}
+{% if subset.size > 0 %}
+<a {% if page.topic == item.name %}aria-current="page"{% endif %} href="{{ '/blog/topic/' | append: item.id | append: '/' | relative_url }}">{{ item.name }} <span>{{ subset.size }}</span></a>
+{% endif %}
+{% endfor %}
+</div>
+{% if page.topic %}{% assign entries = entries | where: 'topic', page.topic %}{% endif %}
+
+{% for note in entries %}
+<a class="entry" href="{{ note.url | relative_url | escape }}"><small><strong>{{ note.topic | escape }}</strong> &nbsp; {{ note.date | date: "%Y.%m.%d" }}</small>
+<h2>{{ note.title | escape }}</h2><div>{{ note.content | strip_html | normalize_whitespace | truncate: 145 | escape }}</div></a>
+{% else %}
+<p>아직 공개된 글이 없습니다.</p>
+{% endfor %}
