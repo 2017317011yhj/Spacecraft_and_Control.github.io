@@ -16,17 +16,17 @@ input{font:inherit;font-size:15px;border:1px solid #d9e1ec;border-radius:30px;pa
 .topics a,.tag{border-radius:24px;font-size:14px;padding:7px 16px;background:#eaf0f7;color:#374c67;font-weight:600}
 .topics span{margin-left:5px;font-size:12px;opacity:.8}
 .topics a[aria-current],.topics a:hover{background:#142945;color:#fff}
-.entry{display:block;border-bottom:1px solid #d7dee8;padding:32px 0}
-.entry h2{font-size:29px;margin:12px 0}
-.entry p{color:#556680;margin:0;max-width:56ch}
+
+
+
 .meta{font-size:14px;color:#65748a;gap:14px}.meta b{color:#2264be}
-.feature{isolation:isolate;position:relative;background:#08172e;color:white;border:0;border-radius:22px;overflow:hidden;display:flex;align-items:center;padding:5%;min-height:clamp(370px,34vw,444px)}
-.feature img{position:absolute;right:0;top:0;height:100%;width:54%;object-fit:cover;z-index:-1;transition:transform .5s}
-.feature:hover img{transform:scale(1.035)}.feature:hover{color:#cceaff}
-.feature section{width:48%}.feature h2{font-size:clamp(31px,3.25vw,46px);margin:20px 0}
-.feature p,.feature .meta{color:#bed0e5}.feature b{color:#88d6ff}
-.feature p{max-width:38ch;line-height:1.75}
-.go{display:inline-block;margin-top:32px;border-bottom:1px solid #839bb7;padding-bottom:3px;font-weight:600;font-size:15px}
+
+
+
+
+
+
+
 article{max-width:730px;margin:60px auto;font-size:18px;line-height:1.95;color:#263953}
 article h1{font-size:clamp(34px,4vw,52px);margin:24px 0 38px;color:#0c1c35}
 article h2{margin:2em 0 .6em;color:#10203a}article p{margin:1.35em 0}
@@ -34,7 +34,19 @@ article img{max-width:100%}article a{color:#215db0}pre,table{overflow:auto;displ
 figure{margin:32px 0;background:#08172e;color:#deeeff;border-radius:18px;padding:5%;font-size:15px}
 figure svg,figure input{display:block;width:100%;padding:0;accent-color:#74caff}figure input{margin:20px 0}output{color:#9ae2ff;font-weight:bold}
 [hidden]{display:none!important}
-@media(max-width:780px){.bar{margin:30px 0 18px;gap:16px}.bar input{width:100%}.feature{padding:28px 7% 0;flex-direction:column;align-items:start}.feature section{width:100%}.feature img{position:static;order:2;width:117%;margin:0 -8.5%;height:auto;max-height:290px;object-fit:contain}.feature h2{margin:14px 0}.go{margin-top:16px}nav{gap:15px}article{margin:36px auto;font-size:17px}footer{margin-top:40px}.topics{gap:6px}.topics a{padding:6px 11px}}
+@media(max-width:780px){.bar{margin:30px 0 18px;gap:16px}.bar input{width:100%}nav{gap:15px}article{margin:36px auto;font-size:17px}footer{margin-top:40px}.topics{gap:6px}.topics a{padding:6px 11px}}
+
+nav,main,footer{max-width:850px}
+.bar{margin:32px 0 18px;gap:12px}.bar h1{font-size:28px}
+.bar input{font-size:14px;padding:7px 14px;width:210px}
+.topics{gap:8px;margin:0;border-bottom:1px solid #d7dee8;padding-bottom:15px}
+.topics a{font-size:13px;padding:4px 12px}
+.entry{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid #e1e6ee}
+.entry h2{font-size:18px;letter-spacing:-.03em}
+.entry p{font-size:14px;color:#58687c;margin:6px 0 0;line-height:1.6}
+.entry time{font-size:13px;white-space:nowrap;color:#65748a}
+footer{margin-top:36px;border:0;font-size:12px}
+@media(max-width:540px){.bar h1{font-size:23px}.bar input{width:100%}.entry{display:grid;gap:6px;padding:15px 0}.entry h2{font-size:17px}.entry time{font-size:12px}.topics a{padding:4px 9px}}
 </style>
 <body id="top"><nav><a class="brand" href="{{ '/' | relative_url }}"><svg width="34" height="34" viewBox="-20 -20 40 40"><circle r="13" fill="#142d52"/><ellipse rx="21" ry="6" transform="rotate(-36)" fill="none" stroke="#448fe9" stroke-width="2"/></svg>HJY</a><a href="{{ '/' | relative_url }}#research">Research</a><a href="{{ '/blog/' | relative_url }}">Blog</a></nav>
 <main>{% if page.collection == "notes" %}<article><div class="meta">

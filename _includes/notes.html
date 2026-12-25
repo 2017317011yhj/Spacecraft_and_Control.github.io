@@ -11,11 +11,9 @@
 {% if page.topic %}{% assign entries = entries | where: 'topic', page.topic %}{% endif %}
 
 {% for note in entries %}
-<a class="entry{% if forloop.first %} feature{% endif %}" data-search="{{ note.content | strip_html | normalize_whitespace | escape }}" href="{{ note.url | relative_url | escape }}">
-{% if forloop.first %}<img src="{{ '/assets/orbital-cover.svg' | relative_url }}" alt="">{% endif %}
-<section><div class="meta"><b>{{ note.topic | escape }}</b> · {{ note.date | date: "%Y. %m. %d" }}</div>
-<h2>{{ note.title | escape }}</h2><p>{{ note.summary | default: note.excerpt | strip_html | normalize_whitespace | truncate: 92 | escape }}</p>
-{% if forloop.first %}<span class="go">글 읽기　→</span>{% endif %}</section></a>
+<a class="entry" data-search="{{ note.content | strip_html | normalize_whitespace | escape }}" href="{{ note.url | relative_url | escape }}">
+<section><h2>{{ note.title | escape }}</h2><p>{{ note.summary | default: note.excerpt | strip_html | normalize_whitespace | truncate: 85 | escape }}</p></section>
+<time>{{ note.date | date: "%Y.%m.%d" }}</time></a>
 {% endfor %}
 <p id="empty" role="status" {% if entries.size > 0 %}hidden{% endif %}>표시할 글이 없습니다.</p>
 <script>
