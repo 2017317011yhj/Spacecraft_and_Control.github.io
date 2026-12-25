@@ -12,6 +12,15 @@
 
 {% for note in entries %}
 <a class="entry" data-search="{{ note.content | strip_html | normalize_whitespace | escape }}" href="{{ note.url | relative_url | escape }}">
+{% assign icon = site.data.topics | where: "name", note.topic | first %}
+<div aria-hidden="true" class="thumb {{ icon.id }}"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+{% case icon.id %}
+{% when 'attitude' %}<circle cx="30" cy="30" r="20"/><ellipse cx="30" cy="30" rx="9" ry="24" transform="rotate(40 30 30)"/><path d="M8 16L52 44"/>
+{% when 'robotics' %}<path d="M10 49h28M23 48V30L38 15L47 24M45 19L53 17M42 23L42 30" stroke-width="5"/><circle cx="23" cy="30" r="6" fill="white"/>
+{% when 'simulation' %}<path d="M6 31H54M5 30Q12 -14 22 30T38 30T54 30"/>
+{% when 'onboard' %}<rect x="13" y="13" width="34" height="34" rx="5"/><path d="M22 7V15M36 7V15M22 45V53M36 45V53M24 24H36V36H24Z"/>
+{% else %}<circle cx="30" cy="30" r="16" fill="currentColor"/><path d="M18 26Q30 21 43 29M26 40L32 35" stroke="#83daff"/><ellipse cx="30" cy="30" rx="28" ry="9" transform="rotate(-34 30 30)" stroke="#56b9ff"/><circle cx="49" cy="12" r="5" stroke="none" fill="#ff805b"/>
+{% endcase %}</svg></div>
 <section><h2>{{ note.title | escape }}</h2><p>{{ note.summary | default: note.excerpt | strip_html | normalize_whitespace | truncate: 85 | escape }}</p></section>
 <time>{{ note.date | date: "%Y.%m.%d" }}</time></a>
 {% endfor %}
