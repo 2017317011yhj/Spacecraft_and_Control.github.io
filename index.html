@@ -97,8 +97,26 @@ header:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:min(
 @media(min-width:761px){.hero{padding-bottom:100px}}.buddy{overflow:visible}
 #treat{opacity:0;transform-box:fill-box;transform-origin:center}
 @media(any-pointer:coarse){.buddy{pointer-events:all;touch-action:none;-webkit-user-select:none;user-select:none}}
-.buddy{filter:saturate(.85) brightness(.94) drop-shadow(-5px 0 9px #24314219)}header:after{filter:brightness(.84)}.row small{color:#37404b}</style>
-<header id="about"><canvas aria-hidden="true"></canvas><canvas id="flight" aria-hidden="true"></canvas><svg class="buddy" viewBox="0 0 480 340" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+.buddy{filter:saturate(.85) brightness(.94) drop-shadow(-5px 0 9px #24314219)}header:after{filter:brightness(.84)}.row small{color:#37404b}
+header{background:radial-gradient(ellipse at 83% 55%,#214865 0,transparent 48%),radial-gradient(ellipse at 45% 110%,#212f51,transparent 58%),linear-gradient(120deg,#080f20,#101c34 72%,#0c1328);color:#f4f8ff}
+header nav{border-color:#d2eaff30}header nav svg{filter:none}
+header nav a:nth-child(3),header .more{color:#edf5ff}
+header em,header .hero small,header nav a:hover,header .more:hover{color:#99e3cf}
+header .hero p{color:#c8d4e4}
+header .cta{color:#102b31;background:#a6e7d4;box-shadow:0 3px 0 #589989}
+header .cta:hover{background:#d3faee}
+.stars{position:absolute;inset:0;z-index:-2;pointer-events:none}
+.stars i{position:absolute;width:var(--size);height:var(--size);border-radius:50%;background:#e5f5ff;box-shadow:0 0 5px #a2d6ffad;animation:twinkle var(--cycle) ease-in-out var(--start) infinite alternate}
+@keyframes twinkle{from{opacity:.18}to{opacity:.9}}
+@media(prefers-reduced-motion:reduce){.stars i{animation:none;opacity:.55}}
+.grid{gap:28px}
+.grid article{background:#e0e4e8;border:1.5px solid #768291;box-shadow:0 4px 0 #303e521c,0 8px 18px #19283710;border-radius:16px}
+.grid article figure{border-bottom:1px solid #83929f;filter:saturate(.52) brightness(.87)}
+.grid article section{padding:24px}
+.grid article button{color:#155246}
+@media(max-width:760px){.grid{gap:22px}.grid article section{padding:19px}}
+</style>
+<header id="about"><div class="stars" aria-hidden="true"></div><canvas aria-hidden="true"></canvas><canvas id="flight" aria-hidden="true"></canvas><svg class="buddy" viewBox="0 0 480 340" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><clipPath id="chin"><rect width="480" height="294"/></clipPath></defs><g clip-path="url(#chin)"><g id="look"><g transform="translate(0 37)"><g class="float" stroke="#192123" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
 <path fill="#ffdb8c" d="M195 64Q237 9 271 13Q300 15 318 76Q370 66 386 91Q397 109 372 149Q417 158 419 180Q421 199 389 219Q412 235 389 248L341 247Z"/>
 <path id="face" fill="#88dfbd" d="M86 256Q84 252 89 245Q51 220 80 186C79 94 143 48 228 48C325 48 383 111 382 201Q394 248 382 256Z"/>
@@ -128,12 +146,18 @@ document.querySelectorAll('article button').forEach(b=>b.onclick=()=>{
 modal.querySelector('button').onclick=()=>modal.close();
 modal.onclick=e=>{if(e.target===modal)modal.close()};
 let orbit;
+const stars=document.querySelector('.stars');
+for(let i=0;i<72;i++){
+ const star=document.createElement('i');
+ star.style.cssText='left:'+Math.random()*99+'%;top:'+Math.random()*98+'%;--size:'+(1+Math.random()*1.5)+'px;--cycle:'+(1.7+Math.random()*3)+'s;--start:-'+Math.random()*9+'s';
+ stars.append(star);
+}
 let drawEarth,spin=0,lastEarth=0;
 function sky(){
  const c=document.querySelector('canvas'),g=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,m=w<=760;
  let d=Math.min(devicePixelRatio,1.6),s=15,rand=()=> (s=s*16807%2147483647)/2147483647;
  c.width=w*d;c.height=h*d;g.scale(d,d);
- for(let i=0;i<w*h/1100;i++){g.fillStyle='rgba(70,79,92,'+rand()*.27+')';g.fillRect(rand()*w,rand()*h,rand()*1.6+.3,1.3)}
+ for(let i=0;i<w*h/1100;i++){g.fillStyle='rgba(215,232,255,'+rand()*.47+')';g.fillRect(rand()*w,rand()*h,rand()*1.6+.3,1.3)}
  const r=m?Math.min(w*.43,210):Math.min(w*.30,h*.615),x=m?w*.86:w*.83,y=m?h+r-Math.min(w*.63,290):h*.81;
  g.translate(x,y);g.scale(r,r);
  const glow=g.createRadialGradient(0,0,.98,0,0,1.23);
