@@ -1,16 +1,24 @@
 - id: orbit
   name: 궤도역학
+  label: "Orbital Mechanics"
 - id: actuators
   name: 구동기
+  label: "Actuators"
 - id: navigation
   name: 센서·항법
+  label: "Sensors & Navigation"
 - id: guidance
   name: 유도·경로계획
+  label: "Guidance & Path Planning"
 - id: attitude
   name: 자세추정·제어
+  label: "Attitude Determination & Control"
 - id: robotics
   name: 우주로봇·포획
+  label: "Space Robotics & Capture"
 - id: simulation
   name: 모델링·시뮬레이션
+  label: "Modeling & Simulation"
 - id: onboard
   name: 탑재 소프트웨어
+  label: "Flight Software"

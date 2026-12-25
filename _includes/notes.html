@@ -1,10 +1,10 @@
 {% assign entries = site.notes | sort: "date" | reverse %}
-<div class="topics" role="navigation" aria-label="글 주제">
-<a {% unless page.topic %}aria-current="page"{% endunless %} href="{{ '/blog/' | relative_url }}">전체 글 <span>{{ entries.size }}</span></a>
+<div class="topics" role="navigation" aria-label="Topics">
+<a {% unless page.topic %}aria-current="page"{% endunless %} href="{{ '/blog/' | relative_url }}">All posts <span>{{ entries.size }}</span></a>
 {% for item in site.data.topics %}
 {% assign subset = entries | where: 'topic', item.name %}
 
-<a {% if page.topic == item.name %}aria-current="page"{% endif %} href="{{ '/blog/topic/' | append: item.id | append: '/' | relative_url }}">{{ item.name }} {% if subset.size > 0 %}<span>{{ subset.size }}</span>{% endif %}</a>
+<a {% if page.topic == item.name %}aria-current="page"{% endif %} href="{{ '/blog/topic/' | append: item.id | append: '/' | relative_url }}">{{ item.label | escape }} {% if subset.size > 0 %}<span>{{ subset.size }}</span>{% endif %}</a>
 {% endfor %}
 </div>
 {% if page.topic %}{% assign entries = entries | where: 'topic', page.topic %}{% endif %}
@@ -26,7 +26,7 @@
 <section><h2>{{ note.title | escape }}</h2><p>{{ note.summary | default: note.excerpt | strip_html | normalize_whitespace | truncate: 85 | escape }}</p></section>
 <time>{{ note.date | date: "%Y.%m.%d" }}</time></a>
 {% endfor %}
-<p id="empty" role="status" {% if entries.size > 0 %}hidden{% endif %}>{% if entries.size == 0 %}아직 이 주제에 등록된 글이 없습니다.{% else %}검색 결과가 없습니다.{% endif %}</p>
+<p id="empty" role="status" {% if entries.size > 0 %}hidden{% endif %}>{% if entries.size == 0 %}No posts in this topic yet.{% else %}No matching posts.{% endif %}</p>
 <script>
 document.querySelector('#find').oninput=function(){
  const query=this.value.trim().toLowerCase();

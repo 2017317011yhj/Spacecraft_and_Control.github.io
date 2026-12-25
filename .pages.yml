@@ -9,20 +9,28 @@ content:
     filename: "{year}-{month}-{day}-{hour}-{minute}-{second}-{primary}.md"
     fields:
       - name: title
-        label: 제목
+        label: Title
         type: string
         required: true
       - name: date
-        label: 작성일
+        label: Date
         type: date
         required: true
       - name: topic
-        label: 주제
+        label: Topic
         type: select
         required: true
         options:
-          values: [궤도역학, 구동기, 센서·항법, 유도·경로계획, 자세추정·제어, 우주로봇·포획, 모델링·시뮬레이션, 탑재 소프트웨어]
+          values:
+            - { value: "궤도역학", label: "Orbital Mechanics" }
+            - { value: "구동기", label: "Actuators" }
+            - { value: "센서·항법", label: "Sensors & Navigation" }
+            - { value: "유도·경로계획", label: "Guidance & Path Planning" }
+            - { value: "자세추정·제어", label: "Attitude Determination & Control" }
+            - { value: "우주로봇·포획", label: "Space Robotics & Capture" }
+            - { value: "모델링·시뮬레이션", label: "Modeling & Simulation" }
+            - { value: "탑재 소프트웨어", label: "Flight Software" }
       - name: body
-        label: 본문
+        label: Body
         type: rich-text
         required: true
