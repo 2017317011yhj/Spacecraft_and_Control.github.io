@@ -96,16 +96,16 @@ header:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:min(
 @media(max-width:760px){header:after{height:min(7.8vw,35px)}}
 @media(min-width:761px){.hero{padding-bottom:100px}}</style>
 <header id="about"><canvas aria-hidden="true"></canvas><canvas id="flight" aria-hidden="true"></canvas><svg class="buddy" viewBox="0 0 480 340" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<g transform="translate(0 37)"><g class="float" stroke="#192123" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+<defs><clipPath id="chin"><rect width="480" height="294"/></clipPath></defs><g clip-path="url(#chin)"><g id="look"><g transform="translate(0 37)"><g class="float" stroke="#192123" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
 <path fill="#ffdb8c" d="M195 64Q237 9 271 13Q300 15 318 76Q370 66 386 91Q397 109 372 149Q417 158 419 180Q421 199 389 219Q412 235 389 248L341 247Z"/>
 <path fill="#88dfbd" d="M86 256Q84 252 89 245Q51 220 80 186C79 94 143 48 228 48C325 48 383 111 382 201Q394 248 382 256Z"/>
 <path fill="#ffebaf" d="M143 256Q151 228 191 217H267Q304 228 310 256Z"/>
 <path fill="#88dfbd" stroke="none" d="M83 181Q204 153 337 177L315 216H93Z"/>
 <path fill="white" d="M120 210Q136 254 154 212M278 212Q296 254 312 210"/>
 <path d="M109 208Q207 217 324 208" fill="none"/>
-<g transform="translate(157 172)" stroke="none"><ellipse cx="-43" cy="14" rx="14" ry="10" fill="#ffb7b8"/><circle class="eye" r="9.5" fill="#161b1e"/></g><g transform="translate(276 172)" stroke="none"><ellipse cx="43" cy="14" rx="14" ry="10" fill="#ffb7b8"/><circle class="eye" r="9.5" fill="#161b1e"/></g>
-</g></g>
-<g fill="#88dfbd" stroke="#192123" stroke-width="8" stroke-linecap="round">
+<g transform="translate(157 172)" stroke="none"><ellipse cx="-43" cy="14" rx="14" ry="10" fill="#ffb7b8"/><g class="gaze"><circle class="eye" r="9.5" fill="#161b1e"/></g></g><g transform="translate(276 172)" stroke="none"><ellipse cx="43" cy="14" rx="14" ry="10" fill="#ffb7b8"/><g class="gaze"><circle class="eye" r="9.5" fill="#161b1e"/></g></g>
+</g></g></g></g>
+<g id="paws" fill="#88dfbd" stroke="#192123" stroke-width="8" stroke-linecap="round">
 <g transform="translate(125 296) rotate(-5)"><ellipse cy="21" rx="39" ry="7" fill="#253935" opacity=".18" stroke="none"/><path d="M-34 3C-34-14-20-28 0-28S34-14 34 3Q34 22 14 20Q0 26-14 20Q-34 22-34 3Z" stroke-width="6.5"/><path d="M-12 19Q-14 14-12 9M12 19Q14 14 12 9" stroke-width="4.5"/></g><g transform="translate(343 296) rotate(5)"><ellipse cy="21" rx="39" ry="7" fill="#253935" opacity=".18" stroke="none"/><path d="M-34 3C-34-14-20-28 0-28S34-14 34 3Q34 22 14 20Q0 26-14 20Q-34 22-34 3Z" stroke-width="6.5"/><path d="M-12 19Q-14 14-12 9M12 19Q14 14 12 9" stroke-width="4.5"/></g></g></svg><button id="motion" style="position:absolute;bottom:16px;right:5%;color:white;background:#06101ebd;border:1px solid #ffffff66;border-radius:30px;padding:8px 14px;font:13px Arial;z-index:2"></button><div class="wrap">
 <nav><a class="logo" href="#about"><svg width="34" height="34" viewBox="-21 -21 42 42" aria-hidden="true"><circle r="14" fill="#305bff"/><ellipse rx="22" ry="6" transform="rotate(-38)" fill="none" stroke="#73dfff" stroke-width="3"/><circle cx="14" cy="-12" r="4" fill="#ff845c"/></svg>HJY</a><a href="#research">Research</a><a href="./blog/">Blog</a><a href="https://github.com/2017317011yhj">GitHub ↗</a></nav>
 <div class="hero"><small>PH.D. CANDIDATE</small>
@@ -199,9 +199,31 @@ function sky(){
 }
 const motion=document.querySelector('#motion');
 let raf,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,phase=Math.PI+.38,last=0;
+const banner=document.querySelector('header'),buddy=banner.querySelector('.buddy');
+const head=buddy.querySelector('#look'),eyes=buddy.querySelectorAll('.gaze');
+let tx=0,ty=0,hx=0,hy=0,ex=0,ey=0;
+function center(){tx=ty=0}
+banner.addEventListener('pointermove',e=>{
+ if(paused||e.pointerType==='touch')return;
+ const b=buddy.getBoundingClientRect();
+ const dx=(e.clientX-b.left)/b.width*480-217,dy=(e.clientY-b.top)/b.height*340-209;
+ const distance=Math.hypot(dx,dy,115);
+ tx=dx/distance;ty=dy/distance;
+});
+banner.addEventListener('pointerleave',center);
+banner.addEventListener('pointercancel',center);
+window.addEventListener('blur',center);
+window.addEventListener('scroll',center,{passive:true});
+function follow(dt){
+ const quick=1-Math.exp(-dt/65),slow=1-Math.exp(-dt/205);
+ ex+=(tx-ex)*quick;ey+=(ty-ey)*quick;
+ hx+=(tx-hx)*slow;hy+=(ty-hy)*slow;
+ head.setAttribute('transform','translate('+hx*4+' '+hy*3+') rotate('+hx*2.4+' 233 287)');
+ for(const eye of eyes) eye.setAttribute('transform','translate('+ex*9+' '+ey*7+')');
+}
 function frame(now){
  const dt=Math.min(50,now-last);last=now;
- phase+=(phase>4.56||phase<2.5?.0016:.00019)*dt;
+ follow(dt);phase+=(phase>4.56||phase<2.5?.0016:.00019)*dt;
  phase%=2*Math.PI;orbit(phase);
  if(!paused)raf=requestAnimationFrame(frame)
 }
@@ -210,7 +232,7 @@ function display(){cancelAnimationFrame(raf);
  motion.textContent=paused?'▷  Play':'Ⅱ  Pause';
  if(!paused){last=performance.now();raf=requestAnimationFrame(frame)}
 }
-motion.onclick=()=>{paused=!paused;display()};
+motion.onclick=()=>{paused=!paused;center();if(paused)follow(Infinity);display()};
 window.onresize=()=>{sky();orbit(phase)};
 window.onresize();display();
 </script></html>
