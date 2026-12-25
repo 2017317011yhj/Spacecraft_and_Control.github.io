@@ -3,9 +3,8 @@
 <a {% unless page.topic %}aria-current="page"{% endunless %} href="{{ '/blog/' | relative_url }}">전체 글 <span>{{ entries.size }}</span></a>
 {% for item in site.data.topics %}
 {% assign subset = entries | where: 'topic', item.name %}
-{% if subset.size > 0 %}
-<a {% if page.topic == item.name %}aria-current="page"{% endif %} href="{{ '/blog/topic/' | append: item.id | append: '/' | relative_url }}">{{ item.name }} <span>{{ subset.size }}</span></a>
-{% endif %}
+
+<a {% if page.topic == item.name %}aria-current="page"{% endif %} href="{{ '/blog/topic/' | append: item.id | append: '/' | relative_url }}">{{ item.name }} {% if subset.size > 0 %}<span>{{ subset.size }}</span>{% endif %}</a>
 {% endfor %}
 </div>
 {% if page.topic %}{% assign entries = entries | where: 'topic', page.topic %}{% endif %}
@@ -15,6 +14,9 @@
 {% assign icon = site.data.topics | where: "name", note.topic | first %}
 <div aria-hidden="true" class="thumb {{ icon.id }}"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
 {% case icon.id %}
+{% when 'actuators' %}<circle cx="30" cy="30" r="19"/><circle cx="30" cy="30" r="6"/><path d="M30 11V24M30 36V49M11 30H24M36 30H49"/>
+{% when 'navigation' %}<circle cx="30" cy="30" r="19"/><path d="M41 16L35 35L16 43L24 24Z"/>
+{% when 'guidance' %}<path d="M8 45Q26 5 48 18M39 9L49 18L38 25"/><circle cx="8" cy="45" r="4"/>
 {% when 'attitude' %}<circle cx="30" cy="30" r="20"/><ellipse cx="30" cy="30" rx="9" ry="24" transform="rotate(40 30 30)"/><path d="M8 16L52 44"/>
 {% when 'robotics' %}<path d="M10 49h28M23 48V30L38 15L47 24M45 19L53 17M42 23L42 30" stroke-width="5"/><circle cx="23" cy="30" r="6" fill="white"/>
 {% when 'simulation' %}<path d="M6 31H54M5 30Q12 -14 22 30T38 30T54 30"/>
@@ -24,7 +26,7 @@
 <section><h2>{{ note.title | escape }}</h2><p>{{ note.summary | default: note.excerpt | strip_html | normalize_whitespace | truncate: 85 | escape }}</p></section>
 <time>{{ note.date | date: "%Y.%m.%d" }}</time></a>
 {% endfor %}
-<p id="empty" role="status" {% if entries.size > 0 %}hidden{% endif %}>표시할 글이 없습니다.</p>
+<p id="empty" role="status" {% if entries.size > 0 %}hidden{% endif %}>{% if entries.size == 0 %}아직 이 주제에 등록된 글이 없습니다.{% else %}검색 결과가 없습니다.{% endif %}</p>
 <script>
 document.querySelector('#find').oninput=function(){
  const query=this.value.trim().toLowerCase();

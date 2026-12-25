@@ -1,5 +1,11 @@
 - id: orbit
   name: 궤도역학
+- id: actuators
+  name: 구동기
+- id: navigation
+  name: 센서·항법
+- id: guidance
+  name: 유도·경로계획
 - id: attitude
   name: 자세추정·제어
 - id: robotics

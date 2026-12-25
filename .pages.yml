@@ -21,7 +21,7 @@ content:
         type: select
         required: true
         options:
-          values: [궤도역학, 자세추정·제어, 우주로봇·포획, 모델링·시뮬레이션, 탑재 소프트웨어]
+          values: [궤도역학, 구동기, 센서·항법, 유도·경로계획, 자세추정·제어, 우주로봇·포획, 모델링·시뮬레이션, 탑재 소프트웨어]
       - name: body
         label: 본문
         type: rich-text
