@@ -58,17 +58,17 @@ section{padding:22px}h3{font-weight:680;font-size:22px;line-height:1.25}
 button{color:#2855ee}
 @media(max-width:760px){.hero{padding:38px 0 208px}h1{font-size:10vw}.hero p{font-size:15px}.cta,.more{font-size:13px}.cta{gap:10px;padding:12px 14px}.more{margin-left:12px}nav{gap:13px;font-size:12px}.row h2{font-size:28px}}
 @media(max-width:370px){.more{display:block;margin:14px 0 0}}
-body{background:#d6d8dc;color:#292e38}
-nav,footer{border-color:#c7cbd0}
+body{background:#bec3c9;color:#292e38}
+nav,footer{border-color:#a2aab3}
 nav svg{filter:grayscale(.7)}
-nav a:hover,nav a:nth-child(3),button,.more:hover,.hero small,article a{color:#28635b}
-footer{color:#535962}
-header{color:#262b33;background:linear-gradient(130deg,#d4d6d9,#c3c8cf 60%,#a0abb8)}
-.hero p,p{color:#454c56}
-em{color:#376859}.hero small:before{background:#e5845c}
-.cta{background:#323844;color:#fff;box-shadow:0 4px 0 #161a21;border-radius:10px}.cta:hover{background:#376859}
-.grid article,dialog{background:#e2e5e8;color:#292e38;border-color:#ced1d4}
-.grid figure{filter:saturate(.27) brightness(.93)}
+nav a:hover,nav a:nth-child(3),button,.more:hover,.hero small,article a{color:#194c44}
+footer{color:#37404b}
+header{color:#262b33;background:linear-gradient(130deg,#bec3c9,#acb4be 60%,#7b899c)}
+.hero p,p{color:#303943}
+em{color:#245448}.hero small:before{background:#e5845c}
+.cta{background:#323844;color:#fff;box-shadow:0 4px 0 #161a21;border-radius:10px}.cta:hover{background:#245448}
+.grid article,dialog{background:#cdd2d7;color:#292e38;border-color:#adb4bc}
+.grid figure{filter:saturate(.27) brightness(.82)}
 
 .buddy{position:absolute;width:clamp(175px,20vw,295px);right:13%;bottom:8%;pointer-events:none}
 .float{animation:drift 3.4s ease-in-out infinite}.eye{animation:blink 4s steps(1) infinite;transform-origin:35px 20px}
@@ -97,7 +97,7 @@ header:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:min(
 @media(min-width:761px){.hero{padding-bottom:100px}}.buddy{overflow:visible}
 #treat{opacity:0;transform-box:fill-box;transform-origin:center}
 @media(any-pointer:coarse){.buddy{pointer-events:all;touch-action:none;-webkit-user-select:none;user-select:none}}
-</style>
+.buddy{filter:saturate(.85) brightness(.94) drop-shadow(-5px 0 9px #24314219)}header:after{filter:brightness(.84)}.row small{color:#37404b}</style>
 <header id="about"><canvas aria-hidden="true"></canvas><canvas id="flight" aria-hidden="true"></canvas><svg class="buddy" viewBox="0 0 480 340" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><clipPath id="chin"><rect width="480" height="294"/></clipPath></defs><g clip-path="url(#chin)"><g id="look"><g transform="translate(0 37)"><g class="float" stroke="#192123" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
 <path fill="#ffdb8c" d="M195 64Q237 9 271 13Q300 15 318 76Q370 66 386 91Q397 109 372 149Q417 158 419 180Q421 199 389 219Q412 235 389 248L341 247Z"/>
@@ -137,7 +137,7 @@ function sky(){
  const r=m?Math.min(w*.43,210):Math.min(w*.30,h*.615),x=m?w*.86:w*.83,y=m?h+r-Math.min(w*.63,290):h*.81;
  g.translate(x,y);g.scale(r,r);
  const glow=g.createRadialGradient(0,0,.98,0,0,1.23);
- ['#f4f6fa','#cdd5df','#a6acb444','#a6acb400'].forEach((v,i)=>glow.addColorStop([0,.1,.25,1][i],v));
+ ['#dce4ee','#aab6c4','#a6acb444','#a6acb400'].forEach((v,i)=>glow.addColorStop([0,.1,.25,1][i],v));
  g.fillStyle=glow;g.fillRect(-1.3,-1.3,2.6,2.6);
  // Natural Earth 1:110m land. Cache a longitude/latitude texture and inverse-project the visible hemisphere.
  const texture=document.createElement('canvas'); texture.width=2048;texture.height=1024;
@@ -172,8 +172,8 @@ function sky(){
   out[k*4+3]=255;
  }
  const light=g.createLinearGradient(-.65,-.75,.6,.55);
- light.addColorStop(0,'#c4eeff55');light.addColorStop(.5,'#15214422');light.addColorStop(1,'#09142af2');
- const air=g.createRadialGradient(0,0,.84,0,0,1);air.addColorStop(0,'#acf1ff00');air.addColorStop(1,'#bdecff99');
+ light.addColorStop(0,'#1524392b');light.addColorStop(.5,'#101e385c');light.addColorStop(1,'#071326fa');
+ const air=g.createRadialGradient(0,0,.84,0,0,1);air.addColorStop(0,'#acf1ff00');air.addColorStop(1,'#aacfe369');
  const base=g.getTransform();
  drawEarth=()=>{
   const shift=spin*2048;
