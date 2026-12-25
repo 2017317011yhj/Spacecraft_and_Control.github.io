@@ -1,48 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" fill="none" stroke="#18314a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<title>Four single-gimbal control moment gyroscopes on a common mounting plate</title>
+<title>Single-gimbal CMG rotor and gimbal axes with a four-unit array</title>
 <defs>
 <pattern id="cells" width="10" height="8" patternUnits="userSpaceOnUse"><rect width="10" height="8" fill="#167d7a" stroke="#c9ecff" stroke-width=".7"/><path d="M2 0V8" stroke="white" opacity=".45" stroke-width=".6"/></pattern>
 <linearGradient id="metal"><stop stop-color="#abbdcc"/><stop offset=".35" stop-color="white"/><stop offset=".7" stop-color="#edf5ff"/><stop offset="1" stop-color="#90a4b7"/></linearGradient>
 <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#18314a" stroke="none"/></marker>
-</defs>
-<g stroke="#167d7a" opacity=".28" stroke-width="1.4"><path d="M48 53h8m-4 -4v8"/><path d="M426 145h8m-4 -4v8"/><path d="M76 161h8m-4 -4v8"/><path d="M389 31h8m-4 -4v8"/><path d="M262 14h8m-4 -4v8"/><path d="M24 123h8m-4 -4v8"/><path d="M452 65h8m-4 -4v8"/></g>
 
-<path d="M59 108L240 48L421 108V119L240 188L59 119Z" fill="#91aabc"/>
-<path d="M59 108L240 42L421 108L240 176Z" fill="#edf8f6"/>
-<path d="M63 108H417M240 43V176" stroke-dasharray="5 5" opacity=".44"/>
-<circle cx="83" cy="108" r="3" fill="#18314a"/><circle cx="397" cy="108" r="3" fill="#18314a"/><circle cx="205" cy="108" r="3" fill="#18314a"/><circle cx="275" cy="108" r="3" fill="#18314a"/>
-<g transform="translate(240 49)">
-<rect x="-29" y="22" width="58" height="10" rx="2" fill="#91aabc"/>
-<g transform="rotate(0)">
-<circle r="35" stroke-width="9" fill="#d3ebea"/><circle r="35" stroke-width="5" stroke="url(#metal)"/>
-<path d="M-34 0H34" stroke-width="6"/>
-<ellipse cx="6" rx="17" ry="29" fill="#18314a"/><ellipse cx="1" rx="17" ry="29" fill="#167d7a"/><ellipse cx="-6" rx="17" ry="29" fill="url(#metal)"/><ellipse cx="-6" rx="12" ry="23" fill="#167d7a"/>
-<circle cx="-6" cy="0" r="6" fill="#ffac51"/>
-<rect x="-42" y="-7" width="12" height="14" rx="2" fill="#91aabc"/><rect x="30" y="-7" width="12" height="14" rx="2" fill="#91aabc"/>
-</g></g><g transform="translate(130 91)">
-<rect x="-29" y="22" width="58" height="10" rx="2" fill="#91aabc"/>
-<g transform="rotate(24)">
-<circle r="35" stroke-width="9" fill="#d3ebea"/><circle r="35" stroke-width="5" stroke="url(#metal)"/>
-<path d="M-34 0H34" stroke-width="6"/>
-<ellipse cx="6" rx="17" ry="29" fill="#18314a"/><ellipse cx="1" rx="17" ry="29" fill="#167d7a"/><ellipse cx="-6" rx="17" ry="29" fill="url(#metal)"/><ellipse cx="-6" rx="12" ry="23" fill="#167d7a"/>
-<circle cx="-6" cy="0" r="6" fill="#ffac51"/>
-<rect x="-42" y="-7" width="12" height="14" rx="2" fill="#91aabc"/><rect x="30" y="-7" width="12" height="14" rx="2" fill="#91aabc"/>
-</g></g><g transform="translate(350 91)">
-<rect x="-29" y="22" width="58" height="10" rx="2" fill="#91aabc"/>
+<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#45c1ae"/><stop offset=".5" stop-color="#186e70"/><stop offset="1" stop-color="#0e374c"/></linearGradient>
+<g id="unit">
+<path d="M-48 51H48L60 66H-60Z" fill="#cbe2e4"/><path d="M-60 66H60V74H-60Z" fill="#84a5bc"/>
+<path d="M-66 0L-57 61H-39L-50 0ZM66 0L57 61H39L50 0Z" fill="url(#metal)"/>
+<circle r="56" stroke-width="14"/><circle r="56" stroke="url(#metal)" stroke-width="9"/>
+<path d="M-23-51L23 51" stroke-width="11"/><path d="M-23-51L23 51" stroke="#ffb450" stroke-width="6"/>
 <g transform="rotate(-24)">
-<circle r="35" stroke-width="9" fill="#d3ebea"/><circle r="35" stroke-width="5" stroke="url(#metal)"/>
-<path d="M-34 0H34" stroke-width="6"/>
-<ellipse cx="6" rx="17" ry="29" fill="#18314a"/><ellipse cx="1" rx="17" ry="29" fill="#167d7a"/><ellipse cx="-6" rx="17" ry="29" fill="url(#metal)"/><ellipse cx="-6" rx="12" ry="23" fill="#167d7a"/>
-<circle cx="-6" cy="0" r="6" fill="#ffac51"/>
-<rect x="-42" y="-7" width="12" height="14" rx="2" fill="#91aabc"/><rect x="30" y="-7" width="12" height="14" rx="2" fill="#91aabc"/>
-</g></g><g transform="translate(240 142)">
-<rect x="-29" y="22" width="58" height="10" rx="2" fill="#91aabc"/>
-<g transform="rotate(0)">
-<circle r="35" stroke-width="9" fill="#d3ebea"/><circle r="35" stroke-width="5" stroke="url(#metal)"/>
-<path d="M-34 0H34" stroke-width="6"/>
-<ellipse cx="6" rx="17" ry="29" fill="#18314a"/><ellipse cx="1" rx="17" ry="29" fill="#167d7a"/><ellipse cx="-6" rx="17" ry="29" fill="url(#metal)"/><ellipse cx="-6" rx="12" ry="23" fill="#167d7a"/>
-<circle cx="-6" cy="0" r="6" fill="#ffac51"/>
-<rect x="-42" y="-7" width="12" height="14" rx="2" fill="#91aabc"/><rect x="30" y="-7" width="12" height="14" rx="2" fill="#91aabc"/>
-</g></g>
-<path d="M64 78Q80 38 120 34M417 78Q401 38 360 34" marker-end="url(#arr)"/>
-</svg>
+<path d="M-45-10A45 20 0 0 1 45-10V10A45 20 0 0 1-45 10Z" fill="url(#rim)"/>
+<path d="M-45 2A45 20 0 0 0 45 2" stroke="#64cfbc"/>
+<ellipse cy="-10" rx="45" ry="20" fill="url(#metal)"/>
+<ellipse cy="-10" rx="36" ry="15" fill="#197e7b"/>
+<ellipse cy="-10" rx="26" ry="10" stroke="#72dac7"/>
+<ellipse cy="-10" rx="13" ry="7" fill="#ffb450"/>
+<path d="M0-52V-10" stroke-width="10"/><path d="M0-52V-10" stroke="#ffb450" stroke-width="5"/>
+</g>
+<g transform="translate(-59 0)"><rect x="-12" y="-13" width="24" height="26" rx="5" fill="url(#metal)"/><circle r="7" fill="#245065"/><circle r="3" fill="#ffc36a"/></g><g transform="translate(59 0)"><rect x="-12" y="-13" width="24" height="26" rx="5" fill="url(#metal)"/><circle r="7" fill="#245065"/><circle r="3" fill="#ffc36a"/></g>
+</g></defs>
+<g transform="translate(119 99)">
+<use href="#unit"/>
+<path d="M-97 0H-71M71 0H99M-36-81L-23-52" stroke-dasharray="4 4"/>
+<path d="M-60-52C-65-69 0-98 14-81Q19-74 2-63" stroke-width="3" stroke="#137576" marker-end="url(#arr)"/>
+<path d="M77-34C102-46 102 44 76 34" stroke-width="3" stroke="#137576" marker-end="url(#arr)"/>
+</g>
+<path d="M236 30V170" stroke-dasharray="3 6" opacity=".28"/>
+<g transform="translate(354 116)">
+<path d="M-109 0L0-66 109 0V9L0 75 -109 9Z" fill="#799db1"/>
+<path d="M-109 0L0-66 109 0 0 66Z" fill="#ecf8f7"/>
+<path d="M-101 0H101M0-63V64" stroke-dasharray="3 5" opacity=".55"/>
+<use href="#unit" transform="translate(0 -51) scale(0.47 .47)" stroke-width="3.5"/><use href="#unit" transform="translate(-60 -7) scale(0.47 .47)" stroke-width="3.5"/><use href="#unit" transform="translate(60 -7) scale(-0.47 .47)" stroke-width="3.5"/><use href="#unit" transform="translate(0 36) scale(-0.47 .47)" stroke-width="3.5"/>
+<path d="M-97-45Q-83-80-48-83M97-45Q83-80 48-83" stroke="#137576" marker-end="url(#arr)"/>
+</g></svg>
