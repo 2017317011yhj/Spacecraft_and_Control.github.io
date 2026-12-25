@@ -98,12 +98,12 @@ header:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:min(
 <header id="about"><canvas aria-hidden="true"></canvas><canvas id="flight" aria-hidden="true"></canvas><svg class="buddy" viewBox="0 0 480 340" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><clipPath id="chin"><rect width="480" height="294"/></clipPath></defs><g clip-path="url(#chin)"><g id="look"><g transform="translate(0 37)"><g class="float" stroke="#192123" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
 <path fill="#ffdb8c" d="M195 64Q237 9 271 13Q300 15 318 76Q370 66 386 91Q397 109 372 149Q417 158 419 180Q421 199 389 219Q412 235 389 248L341 247Z"/>
-<path fill="#88dfbd" d="M86 256Q84 252 89 245Q51 220 80 186C79 94 143 48 228 48C325 48 383 111 382 201Q394 248 382 256Z"/>
+<path id="face" fill="#88dfbd" d="M86 256Q84 252 89 245Q51 220 80 186C79 94 143 48 228 48C325 48 383 111 382 201Q394 248 382 256Z"/>
 <path fill="#ffebaf" d="M143 256Q151 228 191 217H267Q304 228 310 256Z"/>
 <path fill="#88dfbd" stroke="none" d="M83 181Q204 153 337 177L315 216H93Z"/>
 <path id="mouth" fill="#67323d" stroke-width="6"/><path id="tongue" fill="#ff929b" stroke="none"/><path id="teeth" fill="white" d="M120 210Q136 254 154 212M278 212Q296 254 312 210"/>
 <path id="lip" d="M109 208Q207 217 324 208" fill="none"/>
-<g transform="translate(157 172)" stroke="none"><ellipse cx="-43" cy="14" rx="14" ry="10" fill="#ffb7b8"/><g class="gaze"><circle class="eye" r="9.5" fill="#161b1e"/></g></g><g transform="translate(276 172)" stroke="none"><ellipse cx="43" cy="14" rx="14" ry="10" fill="#ffb7b8"/><g class="gaze"><circle class="eye" r="9.5" fill="#161b1e"/></g></g>
+<g transform="translate(157 172)" stroke="none"><ellipse cx="-43" cy="14" rx="14" ry="10" fill="#ffb7b8"/><path class="happy" d="M-14 4Q0 -16 14 4" fill="none" stroke="#192123" stroke-width="7" visibility="hidden"/><g class="gaze"><circle class="eye" r="9.5" fill="#161b1e"/></g></g><g transform="translate(276 172)" stroke="none"><ellipse cx="43" cy="14" rx="14" ry="10" fill="#ffb7b8"/><path class="happy" d="M-14 4Q0 -16 14 4" fill="none" stroke="#192123" stroke-width="7" visibility="hidden"/><g class="gaze"><circle class="eye" r="9.5" fill="#161b1e"/></g></g>
 </g></g></g></g>
 <g id="paws" fill="#88dfbd" stroke="#192123" stroke-width="8" stroke-linecap="round">
 <g transform="translate(125 296) rotate(-5)"><ellipse cy="21" rx="39" ry="7" fill="#253935" opacity=".18" stroke="none"/><path d="M-34 3C-34-14-20-28 0-28S34-14 34 3Q34 22 14 20Q0 26-14 20Q-34 22-34 3Z" stroke-width="6.5"/><path d="M-12 19Q-14 14-12 9M12 19Q14 14 12 9" stroke-width="4.5"/></g><g transform="translate(343 296) rotate(5)"><ellipse cy="21" rx="39" ry="7" fill="#253935" opacity=".18" stroke="none"/><path d="M-34 3C-34-14-20-28 0-28S34-14 34 3Q34 22 14 20Q0 26-14 20Q-34 22-34 3Z" stroke-width="6.5"/><path d="M-12 19Q-14 14-12 9M12 19Q14 14 12 9" stroke-width="4.5"/></g></g></svg><div class="wrap">
@@ -204,7 +204,33 @@ const mouth=document.querySelector('#mouth'),lip=document.querySelector('#lip'),
 let appetite=0,opening=0;
 const cheeks=buddy.querySelectorAll('ellipse[fill="#ffb7b8"]');
 let pointer=null,bitten=null,armed=true;
+const face=buddy.querySelector('#face'),restShape=face.getAttribute('d');
+const happy=buddy.querySelectorAll('.happy');
+function chew(age){
+ const k=Math.max(0,Math.min(1,(age-70)/155,(1420-age)/210));
+ const p=(age-120)*Math.PI*2/360;
+ const squeeze=(1-Math.cos(p))/2;
+ const left=k*(24+9*Math.sin(p)+6*squeeze),right=k*(24-9*Math.sin(p)+6*squeeze);
+ const lift=k*(2+7*squeeze);
+ face.setAttribute('d',k?'M86 256Q84 252 89 245C'+(64-9*k-left)+' '+(228+17*k)+' '+(61-11*k-left)+' '+(209-16*k)+' 80 '+(186-8*k)+'C79 94 143 48 228 48C325 48 383 111 382 '+(201-16*k)+'C'+(390+7*k+right)+' '+(232-30*k)+' '+(390+10*k+right)+' '+(251-9*k)+' 382 256Z':restShape);
+ happy.forEach(e=>e.setAttribute('visibility',k>.12?'visible':'hidden'));
+ eyes.forEach(e=>e.setAttribute('visibility',k>.12?'hidden':'visible'));
+ smile(opening);
+ if(!k)return;
+ cheeks.forEach((c,i)=>{
+  const shift=i?right:-left;
+  c.setAttribute('transform','translate('+shift*.81+' '+(k*19-lift)+')');
+  c.setAttribute('rx',14+k*6);c.setAttribute('ry',10+k*3);
+ });
+ const y=208-lift;
+ lip.setAttribute('d','M109 '+y+' Q207 '+(y+9+k*13)+' 324 '+y);
+ teeth.setAttribute('transform','translate(0 '+(k*2-lift)+')');
+}
 function release(){
+ if(bitten){
+  chew(0);
+  cheeks.forEach(c=>{c.setAttribute('rx',14);c.setAttribute('ry',10)});
+ }
  banner.style.removeProperty('cursor');
  bitten=null;
 }
@@ -216,9 +242,9 @@ function biteTarget(){
  const now=performance.now();
  if(bitten){
   const age=now-bitten.start;
-  if(age<550){
+  if(age<1420){
    const t=Math.min(1,age/115);
-   if(t>.45)banner.style.cursor='none';
+   banner.style.cursor=t>.45&&age<550&&!bitten.moved?'none':'';
    return bitten.from*(1-t*t*(3-2*t));
   }
   release();
@@ -247,7 +273,7 @@ banner.addEventListener('pointermove',e=>{
  const b=buddy.getBoundingClientRect();
  const dx=(e.clientX-b.left)/b.width*480-217,dy=(e.clientY-b.top)/b.height*340-209;
  pointer=new DOMPoint(e.clientX,e.clientY);
- if(bitten&&Math.hypot(pointer.x-bitten.x,pointer.y-bitten.y)>12)release();
+ if(bitten&&Math.hypot(pointer.x-bitten.x,pointer.y-bitten.y)>12){bitten.moved=true;banner.style.cursor=''}
  if(Math.abs(dx)>116||dy< -28||dy>46)armed=true;
  const distance=Math.hypot(dx,dy,115);
  const proximity=Math.max(0,1-Math.max(0,Math.hypot(dx,dy-16)-28)/250);
@@ -266,6 +292,7 @@ function follow(dt){
   if(Math.abs(opening-target)<.001)opening=target;
   smile(opening);
  }
+ if(bitten&&performance.now()-bitten.start>=100)chew(performance.now()-bitten.start);
  ex+=(tx-ex)*quick;ey+=(ty-ey)*quick;
  hx+=(tx-hx)*slow;hy+=(ty-hy)*slow;
  head.setAttribute('transform','translate('+hx*4+' '+hy*3+') rotate('+hx*2.4+' 233 287)');
