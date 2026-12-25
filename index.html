@@ -1,69 +1,79 @@
-<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spacecraft Dynamics &amp; Control | HJY</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HJY — Spacecraft Dynamics &amp; Control</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f7f8f6;color:#102844;font:17px/1.6 Arial,sans-serif}
-main{width:min(1160px,90%);margin:auto}
-header,footer,nav,.brand{display:flex;align-items:center;justify-content:space-between;gap:24px}
-header,footer{padding:22px 0;border-bottom:1px solid #cad4db}
-.brand{gap:10px;font-size:21px;font-weight:bold;letter-spacing:-1px}
-a{color:inherit;text-decoration:none;font-size:15px}
-a:hover,summary:hover{color:#b44213}
-.hero{display:grid;grid-template-columns:52% 48%;align-items:center;padding:70px 0 76px}
-small,b{font:600 12px/1.5 monospace;letter-spacing:1.6px;color:#30617c}
-small:before{content:"";display:inline-block;background:#eb662b;width:8px;height:8px;margin-right:10px}
-h1{font-size:clamp(48px,6.35vw,85px);letter-spacing:-.065em;line-height:1;margin:22px 0}
-p{color:#496077;max-width:48ch}
-.cta{display:inline-flex;background:#112c49;color:white;border-radius:5px;padding:12px 21px;gap:27px;margin-top:14px}
-.cta:hover{background:#245577;color:white}
-figure{margin:0;background:radial-gradient(#e0ebf1,transparent 69%)}
-svg{display:block;width:100%}
-section{border-top:1px solid #acbdca;padding:35px 0 70px}
-h2{font-size:36px;letter-spacing:-1.5px;margin:0 0 22px}
-details{border-top:1px solid #cad4db;padding:20px 0}
-summary{cursor:pointer;display:flex;align-items:center;gap:4%;font-size:clamp(19px,2.3vw,28px);line-height:1.25;letter-spacing:-.03em}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";margin-left:auto;color:#bb4918}
-details[open] summary:after{content:"−"}
-details p{max-width:68ch;margin:15px 0 0 calc(4% + 18px)}
-footer{border-top:1px solid #cad4db;font-size:14px}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:45px 0 15px;gap:16px}h1{font-size:11.8vw}nav{gap:15px}figure{max-width:480px;margin:auto}details p{margin-left:0}header{padding:15px 0}}
+*{box-sizing:border-box}body{margin:0;color:#101d30;background:#fafbfc;font:16px/1.55 Arial,sans-serif}
+.wrap{width:min(1160px,88%);margin:auto}header{background:#06101e;color:white;position:relative;isolation:isolate;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+nav,footer,.row,a,button{display:flex;align-items:center;gap:28px}
+nav,footer{padding:24px 0;font-size:14px}nav{border-bottom:1px solid #ffffff36}
+a{color:inherit;text-decoration:none;gap:10px}a:hover{color:#58befe}
+.logo{font-weight:bold;font-size:22px;letter-spacing:-1px;margin-right:auto}
+.hero{padding:clamp(70px,7vw,112px) 0 90px}
+small{font:600 12px monospace;letter-spacing:2px;color:#83d2ff}
+h1,h2,h3{letter-spacing:-.055em;line-height:1.04;margin:0;font-weight:500}
+h1{font-size:clamp(56px,6vw,89px);margin:22px 0}
+em{font:italic 1.02em Georgia;color:#aaddff}
+p{max-width:48ch;color:#526173;margin:16px 0 26px}
+.hero p{font-size:18px;color:#d1dcea;max-width:min(46ch,54%)}
+.cta{display:inline-flex;background:white;color:#0c1b32;border-radius:32px;padding:13px 21px;font-size:14px;font-weight:bold;gap:24px}
+.cta:hover{background:#bceaff;color:#102641}
+.row{justify-content:space-between;padding:65px 0 32px}
+h2{font-size:clamp(34px,4vw,54px)}.row small{color:#617284}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+article{background:white;border:1px solid #dfe4eb;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+figure{margin:0;position:relative;background-color:var(--bg);background-image:radial-gradient(#19396322 .85px,transparent 1px);background-size:14px 14px;color:var(--ink)}
+figure svg{display:block;width:100%;height:212px;padding:18px}
+figure small{position:absolute;top:18px;left:20px;color:inherit}
+section{padding:28px;flex:1;display:flex;flex-direction:column}
+h3{font-size:28px;letter-spacing:-.035em}
+button{cursor:pointer;background:none;border:0;color:#135fa8;padding:0;font:bold 15px Arial;margin-top:auto;align-self:start;gap:10px}
+button:hover{text-decoration:underline}
+dialog{border:none;border-radius:18px;width:min(550px,92%);padding:0;color:inherit}
+dialog::backdrop{background:#031126ad}
+footer{justify-content:space-between;border-top:1px solid #ccd5df;margin-top:65px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}nav{gap:15px;font-size:13px}.hero{padding:50px 0 210px}.hero p{max-width:100%;font-size:16px}h1{font-size:11vw}.row{padding:38px 0 24px}.row small{display:none}section{padding:22px}figure svg{height:180px}}
 </style>
-<main id="top">
-<header><a class="brand" href="#top"><svg style="width:38px" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="#112c49"/><ellipse cx="20" cy="20" rx="21" ry="6" transform="rotate(-35 20 20)" stroke="#ed6b30" stroke-width="2" fill="none"/></svg>HJY</a>
-<nav><a href="#research">Research</a><a href="https://github.com/2017317011yhj">GitHub ↗</a></nav></header>
-<div class="hero"><div>
-<small>DOCTORAL RESEARCH</small>
-<h1>Spacecraft<br>Dynamics<br>&amp; Control</h1>
-<p>I study how spacecraft approach, capture, and release objects in orbit. My work combines orbital mechanics, robotic manipulation, and attitude control.</p>
-<a class="cta" href="#research">Explore research <span>↓</span></a></div>
-<figure>
-<svg viewBox="0 0 540 480" role="img" aria-label="Illustration of a satellite passing above a wireframe globe">
-<defs>
-<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#a4baca"/></pattern>
-<pattern id="panel" width="10" height="8" patternUnits="userSpaceOnUse"><rect width="10" height="8" fill="#1e4266" stroke="#a6cadc"/></pattern>
-<radialGradient id="sea" cx=".28" cy=".24" r=".85"><stop stop-color="#fff"/><stop offset="1" stop-color="#b0cfdf"/></radialGradient>
-</defs>
-<rect width="540" height="480" fill="url(#grid)" opacity=".56"/>
-<g transform="translate(270 240)" fill="none" stroke="#557e99">
-<circle r="199" stroke-dasharray="2 6"/>
-<path d="M-255 0H255M0 -227V227" opacity=".35"/>
-<ellipse rx="230" ry="86" transform="rotate(49)" stroke-dasharray="5 6"/>
-<g transform="rotate(-32)"><ellipse rx="264" ry="96" stroke="#e76227" stroke-width="2"/></g>
-<g transform="rotate(19)" stroke-width=".75"><circle r="134" fill="url(#sea)"/><ellipse cy="-129.43406072273515" rx="34.68175204373778" ry="5.176380902050415"/><ellipse cy="-116.04740410711477" rx="67.00000000000001" ry="10.000000000000002"/><ellipse cy="-94.75230867899737" rx="94.75230867899738" ry="14.142135623730951"/><ellipse cy="-66.99999999999999" rx="116.04740410711479" ry="17.320508075688775"/><ellipse cy="-34.68175204373778" rx="129.43406072273515" ry="19.318516525781366"/><ellipse cy="0" rx="134" ry="20"/><ellipse cy="34.68175204373778" rx="129.43406072273515" ry="19.318516525781366"/><ellipse cy="66.99999999999999" rx="116.04740410711479" ry="17.320508075688775"/><ellipse cy="94.75230867899737" rx="94.75230867899738" ry="14.142135623730951"/><ellipse cy="116.04740410711477" rx="67.00000000000001" ry="10.000000000000002"/><ellipse cy="129.43406072273515" rx="34.68175204373778" ry="5.176380902050415"/><ellipse rx="34.68175204373778" ry="134"/><ellipse rx="66.99999999999999" ry="134"/><ellipse rx="94.75230867899737" ry="134"/><ellipse rx="116.04740410711477" ry="134"/><ellipse rx="129.43406072273515" ry="134"/><path d="M0 -150V150"/></g>
-<g transform="rotate(-32)" stroke="#e76227"><path d="M-264 0A264 96 0 0 0 264 0" stroke-width="2.5"/><circle cx="-184" cy="68.85" r="6" fill="#e76227"/></g>
-<g transform="translate(187 -146) rotate(22)" stroke="#112c49" stroke-width="2">
-<path d="M-29 0H29M0 -16V-32"/><circle cy="-32" r="3" fill="#ed642b"/>
-<path d="M-69 -12h46v24h-46zM23 -12h46v24h-46z" fill="url(#panel)"/>
-<rect x="-15" y="-18" width="30" height="36" fill="#fff"/><path d="M-15 8H15V18H-15Z" fill="#ed642b"/><circle cy="-5" r="6" fill="#254963"/>
-</g></g></svg></figure></div>
-<section id="research"><h2>Research areas</h2>
-<details open><summary><b>01</b>Robotic capture in orbit</summary><p>How can a spacecraft safely grasp a tumbling target? I study how the target’s rotation and the reach of robotic arms shape the approach trajectory and the timing of capture.</p></details>
-<details><summary><b>02</b>Orbital and multibody dynamics</summary><p>What determines the orbit of each spacecraft after release? I couple orbital propagation with multibody simulation to trace how contact forces during capture and grasping change each spacecraft’s motion.</p></details>
-<details><summary><b>03</b>Spacecraft attitude control</summary><p>I develop steering laws for single-gimbal control moment gyroscopes. I study how pairs of gyroscopes can share angular momentum while respecting limits on gimbal rates and accelerations.</p></details>
-<details><summary><b>04</b>Flight software simulation</summary><p>I use processor-in-the-loop simulation to test how onboard guidance and control software handles the timing of sensor updates and actuator commands during close approaches.</p></details>
-</section>
-<footer>HJY · Spacecraft Dynamics <a href="#top">Back to top ↑</a></footer></main></html>
+<header id="about"><canvas aria-hidden="true"></canvas><div class="wrap">
+<nav><a class="logo" href="#about"><svg width="36" height="36" viewBox="-20 -20 40 40"><circle r="12" fill="#aaddff"/><ellipse rx="21" ry="6" transform="rotate(-36)" fill="none" stroke="white" stroke-width="1.7"/></svg>HJY</a><a href="#about">About</a><a href="#research">Research</a><a href="https://github.com/2017317011yhj">GitHub ↗</a></nav>
+<div class="hero"><small>HJY &nbsp; / &nbsp; PH.D. CANDIDATE</small>
+<h1>Spacecraft<br>Dynamics <em>&amp; Control</em></h1>
+<p>I study how spacecraft approach, grasp, and release objects in orbit, from the motion of a robotic arm to the orbit of each spacecraft after separation.</p>
+<a class="cta" href="#research">Explore research <span>↓</span></a></div></div></header>
+<main class="wrap" id="research"><div class="row"><h2>Research areas</h2><small>01 — 04</small></div><div class="grid">
+<article style="--bg:#e0eefb;--ink:#205e9e"><figure><small>01</small><svg viewBox="0 0 300 200" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><g stroke-width="7"><path d="M72 96L122 54L174 75L190 62M72 104L122 146L174 125L190 138"/><circle cx="122" cy="54" r="6" fill="white"/><circle cx="122" cy="146" r="6" fill="white"/><circle cx="174" cy="75" r="6" fill="white"/><circle cx="174" cy="125" r="6" fill="white"/></g><rect x="30" y="68" width="51" height="64" fill="currentColor"/><path d="M55 68V10M55 132V190" stroke-width="19"/><g transform="translate(230 100) rotate(16)"><path d="M0 -80V80" stroke-width="25"/><rect x="-30" y="-32" width="60" height="64" fill="white"/><circle r="18"/></g></svg></figure><section><h3>Robotic capture in orbit</h3><p>How can a spacecraft safely grasp a tumbling target?</p><button aria-label="Read about Robotic capture in orbit">Research overview ↗</button><template><p>How can a spacecraft safely grasp a tumbling target? I study how the target’s rotation and the reach of robotic arms shape the approach trajectory and the timing of capture.</p><p>I compare possible approach paths by checking whether the arms can reach the grasp points together while keeping the spacecraft clear of the rotating target.</p></template></section></article><article style="--bg:#e3e5fb;--ink:#514d99"><figure><small>02</small><svg viewBox="0 0 300 200" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><g transform="translate(150 100) rotate(-22)"><circle r="42" fill="white"/><ellipse rx="42" ry="14"/><ellipse rx="20" ry="42"/><ellipse rx="143" ry="59" transform="rotate(0)"/><ellipse rx="143" ry="59" transform="rotate(16)"/><ellipse rx="143" ry="59" transform="rotate(32)"/><circle cx="143" r="7" fill="currentColor"/><circle cx="-137" cy="17" r="6" fill="currentColor"/></g></svg></figure><section><h3>Orbital and multibody dynamics</h3><p>What determines the orbit of each spacecraft after release?</p><button aria-label="Read about Orbital and multibody dynamics">Research overview ↗</button><template><p>What determines the orbit of each spacecraft after release? I couple orbital propagation with multibody simulation to trace how contact forces during capture and grasping change each spacecraft’s motion.</p><p>I track the impulse exchanged during contact and compare it with the change in each spacecraft’s velocity and orbital energy.</p></template></section></article><article style="--bg:#d9f1ef;--ink:#13655f"><figure><small>03</small><svg viewBox="0 0 300 200" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><g transform="translate(150 100) scale(1 .75)"><g transform="rotate(0) translate(76 0)"><ellipse rx="46" ry="42"/><ellipse rx="22" ry="36" stroke-width="9" transform="rotate(32)"/><path d="M-60 0H60" stroke-dasharray="4 3"/></g><g transform="rotate(90) translate(76 0)"><ellipse rx="46" ry="42"/><ellipse rx="22" ry="36" stroke-width="9" transform="rotate(32)"/><path d="M-60 0H60" stroke-dasharray="4 3"/></g><g transform="rotate(180) translate(76 0)"><ellipse rx="46" ry="42"/><ellipse rx="22" ry="36" stroke-width="9" transform="rotate(32)"/><path d="M-60 0H60" stroke-dasharray="4 3"/></g><g transform="rotate(270) translate(76 0)"><ellipse rx="46" ry="42"/><ellipse rx="22" ry="36" stroke-width="9" transform="rotate(32)"/><path d="M-60 0H60" stroke-dasharray="4 3"/></g></g></svg></figure><section><h3>Spacecraft attitude control</h3><p>I develop steering laws for single-gimbal control moment gyroscopes.</p><button aria-label="Read about Spacecraft attitude control">Research overview ↗</button><template><p>I develop steering laws for single-gimbal control moment gyroscopes. I study how pairs of gyroscopes can share angular momentum while respecting limits on gimbal rates and accelerations.</p><p>For a four-gyroscope array, I compare candidate gimbal configurations by the momentum error that remains after one steering step.</p></template></section></article><article style="--bg:#f7e8da;--ink:#96411c"><figure><small>04</small><svg viewBox="0 0 300 200" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M15 100H285M15 147H43V53H78V147H110V53H142V147H175V53H206V147H240V53H270" opacity=".45"/><path d="M15 100Q40 -46 69 100T120 100T164 100T205 100T244 100T285 100" stroke-width="4"/></svg></figure><section><h3>Flight software simulation</h3><p>I use processor-in-the-loop simulation to test how onboard guidance and control software handles the timing of sensor updates and actuator commands during close approaches.</p><button aria-label="Read about Flight software simulation">Research overview ↗</button><template><p>I use processor-in-the-loop simulation to test how onboard guidance and control software handles the timing of sensor updates and actuator commands during close approaches.</p><p>A flight computer receives simulated sensor measurements and returns commands to a dynamics model. This lets me examine the effects of different update rates.</p></template></section></article>
+</div><footer><strong>HJY</strong><a href="#about">Back to top ↑</a></footer></main>
+<dialog aria-labelledby="topic"><section><h3 id="topic"></h3><div></div><button autofocus>Close ×</button></section></dialog>
+<script>
+const modal=document.querySelector('dialog');
+document.querySelectorAll('article button').forEach(b=>b.onclick=()=>{
+ modal.querySelector('h3').textContent=b.parentNode.querySelector('h3').textContent;
+ modal.querySelector('div').replaceChildren(b.nextElementSibling.content.cloneNode(true));modal.showModal()
+});
+modal.querySelector('button').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+function sky(){
+ const c=document.querySelector('canvas'),g=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,m=w<=760;
+ let d=Math.min(devicePixelRatio,1.6),s=15,rand=()=> (s=s*16807%2147483647)/2147483647;
+ c.width=w*d;c.height=h*d;g.scale(d,d);
+ for(let i=0;i<w*h/1100;i++){g.fillStyle='rgba(202,227,255,'+rand()*.8+')';g.fillRect(rand()*w,rand()*h,rand()*1.6+.3,1.3)}
+ const r=m?w*.7:Math.min(w*.39,h*.85),x=m?w*.65:w*.97,y=m?h+r-165:h*.89;
+ g.translate(x,y);g.scale(r,r);
+ const glow=g.createRadialGradient(0,0,.98,0,0,1.23);
+ ['#dffaff','#4aacff','#176ce480','#075aff00'].forEach((v,i)=>glow.addColorStop([0,.1,.25,1][i],v));
+ g.fillStyle=glow;g.fillRect(-1.3,-1.3,2.6,2.6);
+ g.save();g.beginPath();g.arc(0,0,1,0,7);g.clip();
+ let sun=g.createRadialGradient(-.61,-.83,0,-.61,-.83,1.16);
+ ['#c8f4ff','#478cbb','#173e69','#091b35','#020814'].forEach((v,i)=>sun.addColorStop([0,.18,.43,.7,1][i],v));
+ g.fillStyle=sun;g.fillRect(-1,-1,2,2);
+ for(let i=0;i<18500;i++){
+ let a=rand()*6.28,t=rand(),u=Math.cos(a)*t,v=Math.sin(a)*t;
+ let z=Math.sin(18*u+Math.sin(27*v)*1.4+3*Math.sin(9*v+u*10))+Math.sin(13*v+6*u+Math.sin(u*43))+rand();
+ g.fillStyle='rgba(202,236,255,'+Math.max(0,(z-.75)*.21*(-u-v-.27))+')';
+ g.fillRect(u,v,rand()*.034,.002+rand()*.006)}
+ g.restore();g.strokeStyle='#caefff';g.lineWidth=.003;g.stroke();
+ g.rotate(-.57);g.strokeStyle='#d0eeff99';g.lineWidth=1/r;
+ g.beginPath();g.ellipse(0,0,1.51,.72,0,Math.PI*.32,Math.PI*1.68);g.stroke();
+ g.translate(-1.51,0);g.fillStyle='white';g.beginPath();g.arc(0,0,.013,0,7);g.fill();
+}
+sky();window.onresize=sky;
+</script></html>
