@@ -1,0 +1,22 @@
+media:
+  input: images/blog
+  output: /Spacecraft_and_Control.github.io/images/blog
+content:
+  - name: notes
+    label: Blog
+    type: collection
+    path: _notes
+    filename: "{year}-{month}-{day}-{hour}-{minute}-{second}-{primary}.md"
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: date
+        label: 작성일
+        type: date
+        required: true
+      - name: body
+        label: 본문
+        type: rich-text
+        required: true

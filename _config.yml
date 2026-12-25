@@ -1,0 +1,13 @@
+title: HJY
+baseurl: /Spacecraft_and_Control.github.io
+timezone: Asia/Seoul
+collections:
+  notes:
+    output: true
+    permalink: /blog/:name/
+defaults:
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: journal

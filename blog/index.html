@@ -1,0 +1,11 @@
+---
+layout: journal
+title: Blog
+---
+{% assign entries = site.notes | sort: "date" | reverse %}
+{% for note in entries %}
+<a class="entry" href="{{ note.url | relative_url | escape }}"><small>{{ note.date | date: "%Y.%m.%d" }}</small>
+<h2>{{ note.title | escape }}</h2><div>{{ note.content | strip_html | normalize_whitespace | truncate: 145 | escape }}</div></a>
+{% else %}
+<p>아직 공개된 글이 없습니다.</p>
+{% endfor %}
