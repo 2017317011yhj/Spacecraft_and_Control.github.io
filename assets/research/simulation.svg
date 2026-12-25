@@ -1,4 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" fill="none" stroke="#d85b26" stroke-width="1.7">
-<path d="M15 100H285M15 147H43V53H78V147H110V53H142V147H175V53H206V147H240V53H270" opacity=".45"/>
-<path d="M15 100Q40 -46 69 100T120 100T164 100T205 100T244 100T285 100" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" fill="none" stroke="#18314a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<title>Processor-in-the-loop interface between a flight computer and simulator</title>
+<defs>
+<pattern id="cells" width="10" height="8" patternUnits="userSpaceOnUse"><rect width="10" height="8" fill="#b65c36" stroke="#c9ecff" stroke-width=".7"/><path d="M2 0V8" stroke="white" opacity=".45" stroke-width=".6"/></pattern>
+<linearGradient id="metal"><stop stop-color="#abbdcc"/><stop offset=".35" stop-color="white"/><stop offset=".7" stop-color="#edf5ff"/><stop offset="1" stop-color="#90a4b7"/></linearGradient>
+<marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#18314a" stroke="none"/></marker>
+</defs>
+<g stroke="#b65c36" opacity=".28" stroke-width="1.4"><path d="M48 53h8m-4 -4v8"/><path d="M426 145h8m-4 -4v8"/><path d="M76 161h8m-4 -4v8"/><path d="M389 31h8m-4 -4v8"/><path d="M262 14h8m-4 -4v8"/><path d="M24 123h8m-4 -4v8"/><path d="M452 65h8m-4 -4v8"/></g>
+
+<rect x="50" y="39" width="130" height="111" rx="8" fill="#18314a"/><rect x="50" y="34" width="130" height="111" rx="8" fill="#b65c36"/>
+<circle cx="61" cy="45" r="4" fill="#f6fcff"/><circle cx="61" cy="134" r="4" fill="#f6fcff"/><circle cx="169" cy="45" r="4" fill="#f6fcff"/><circle cx="169" cy="134" r="4" fill="#f6fcff"/>
+<path d="M84 56V122M74 68H139" stroke="#ffdd93" stroke-width="3"/><path d="M90 56V122M74 74H139" stroke="#ffdd93" stroke-width="3"/><path d="M96 56V122M74 80H139" stroke="#ffdd93" stroke-width="3"/><path d="M102 56V122M74 86H139" stroke="#ffdd93" stroke-width="3"/><path d="M108 56V122M74 92H139" stroke="#ffdd93" stroke-width="3"/><path d="M114 56V122M74 98H139" stroke="#ffdd93" stroke-width="3"/><path d="M120 56V122M74 104H139" stroke="#ffdd93" stroke-width="3"/><path d="M126 56V122M74 110H139" stroke="#ffdd93" stroke-width="3"/>
+<rect x="80" y="62" width="52" height="54" rx="4" fill="#18314a"/><rect x="87" y="69" width="38" height="40" rx="2" fill="#4b5969"/><circle cx="94" cy="76" r="2" fill="#f6fcff"/>
+<rect x="148" y="63" width="20" height="17" rx="2" fill="url(#metal)"/><rect x="148" y="95" width="20" height="17" rx="2" fill="url(#metal)"/>
+<rect x="76" y="40" width="5" height="9" rx="0" fill="#ffac51"/><rect x="82" y="40" width="5" height="9" rx="0" fill="#ffac51"/><rect x="88" y="40" width="5" height="9" rx="0" fill="#ffac51"/><rect x="94" y="40" width="5" height="9" rx="0" fill="#ffac51"/><rect x="100" y="40" width="5" height="9" rx="0" fill="#ffac51"/><rect x="106" y="40" width="5" height="9" rx="0" fill="#ffac51"/><rect x="112" y="40" width="5" height="9" rx="0" fill="#ffac51"/><rect x="118" y="40" width="5" height="9" rx="0" fill="#ffac51"/><rect x="124" y="40" width="5" height="9" rx="0" fill="#ffac51"/><rect x="130" y="40" width="5" height="9" rx="0" fill="#ffac51"/><rect x="136" y="40" width="5" height="9" rx="0" fill="#ffac51"/><rect x="142" y="40" width="5" height="9" rx="0" fill="#ffac51"/>
+<rect x="299" y="28" width="146" height="107" rx="8" fill="#18314a"/><rect x="307" y="36" width="130" height="85" rx="2" fill="#fdf9ee"/>
+<path d="M317 57H428M317 78H428M317 99H428M340 44V111M370 44V111M400 44V111" opacity=".18" stroke-width="1"/>
+<path d="M316 99H332V57H365V99H400V57H428" stroke-dasharray="4 4" stroke-width="2"/>
+<path d="M316 99H332C345 99 337 39 351 52S360 58 365 58C380 58 374 113 389 101L400 99C412 99 407 45 427 57" stroke="#b65c36" stroke-width="3.5"/>
+<path d="M358 135L353 149H391L386 135Z" fill="#91aabc"/><rect x="337" y="148" width="70" height="5" rx="2" fill="#f6fcff"/>
+<path d="M181 71H296M298 103H183" marker-end="url(#arr)" stroke-width="2.5"/>
+<text x="239" y="60" text-anchor="middle" fill="#18314a" stroke="none" font-family="Arial,sans-serif" font-size="13" font-weight="bold" letter-spacing="1">COMMAND</text><text x="239" y="124" text-anchor="middle" fill="#18314a" stroke="none" font-family="Arial,sans-serif" font-size="13" font-weight="bold" letter-spacing="1">SENSOR</text><text x="115" y="177" text-anchor="middle" fill="#18314a" stroke="none" font-family="Arial,sans-serif" font-size="13" font-weight="bold" letter-spacing="1">OBC</text><text x="373" y="177" text-anchor="middle" fill="#18314a" stroke="none" font-family="Arial,sans-serif" font-size="13" font-weight="bold" letter-spacing="1">SIMULATOR</text>
 </svg>

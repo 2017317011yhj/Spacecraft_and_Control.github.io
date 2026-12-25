@@ -1,24 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" fill="none" stroke="#068677" stroke-width="1.7">
-<g transform="translate(150 100) scale(1 .75)">
-<g transform="rotate(0) translate(76 0)">
-<ellipse rx="46" ry="42"/>
-<ellipse rx="22" ry="36" stroke-width="9" transform="rotate(32)"/>
-<path d="M-60 0H60" stroke-dasharray="4 3"/>
-</g>
-<g transform="rotate(90) translate(76 0)">
-<ellipse rx="46" ry="42"/>
-<ellipse rx="22" ry="36" stroke-width="9" transform="rotate(32)"/>
-<path d="M-60 0H60" stroke-dasharray="4 3"/>
-</g>
-<g transform="rotate(180) translate(76 0)">
-<ellipse rx="46" ry="42"/>
-<ellipse rx="22" ry="36" stroke-width="9" transform="rotate(32)"/>
-<path d="M-60 0H60" stroke-dasharray="4 3"/>
-</g>
-<g transform="rotate(270) translate(76 0)">
-<ellipse rx="46" ry="42"/>
-<ellipse rx="22" ry="36" stroke-width="9" transform="rotate(32)"/>
-<path d="M-60 0H60" stroke-dasharray="4 3"/>
-</g>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" fill="none" stroke="#18314a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<title>Four single-gimbal control moment gyroscopes on a common mounting plate</title>
+<defs>
+<pattern id="cells" width="10" height="8" patternUnits="userSpaceOnUse"><rect width="10" height="8" fill="#167d7a" stroke="#c9ecff" stroke-width=".7"/><path d="M2 0V8" stroke="white" opacity=".45" stroke-width=".6"/></pattern>
+<linearGradient id="metal"><stop stop-color="#abbdcc"/><stop offset=".35" stop-color="white"/><stop offset=".7" stop-color="#edf5ff"/><stop offset="1" stop-color="#90a4b7"/></linearGradient>
+<marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#18314a" stroke="none"/></marker>
+</defs>
+<g stroke="#167d7a" opacity=".28" stroke-width="1.4"><path d="M48 53h8m-4 -4v8"/><path d="M426 145h8m-4 -4v8"/><path d="M76 161h8m-4 -4v8"/><path d="M389 31h8m-4 -4v8"/><path d="M262 14h8m-4 -4v8"/><path d="M24 123h8m-4 -4v8"/><path d="M452 65h8m-4 -4v8"/></g>
+
+<path d="M59 108L240 48L421 108V119L240 188L59 119Z" fill="#91aabc"/>
+<path d="M59 108L240 42L421 108L240 176Z" fill="#edf8f6"/>
+<path d="M63 108H417M240 43V176" stroke-dasharray="5 5" opacity=".44"/>
+<circle cx="83" cy="108" r="3" fill="#18314a"/><circle cx="397" cy="108" r="3" fill="#18314a"/><circle cx="205" cy="108" r="3" fill="#18314a"/><circle cx="275" cy="108" r="3" fill="#18314a"/>
+<g transform="translate(240 49)">
+<rect x="-29" y="22" width="58" height="10" rx="2" fill="#91aabc"/>
+<g transform="rotate(0)">
+<circle r="35" stroke-width="9" fill="#d3ebea"/><circle r="35" stroke-width="5" stroke="url(#metal)"/>
+<path d="M-34 0H34" stroke-width="6"/>
+<ellipse cx="6" rx="17" ry="29" fill="#18314a"/><ellipse cx="1" rx="17" ry="29" fill="#167d7a"/><ellipse cx="-6" rx="17" ry="29" fill="url(#metal)"/><ellipse cx="-6" rx="12" ry="23" fill="#167d7a"/>
+<circle cx="-6" cy="0" r="6" fill="#ffac51"/>
+<rect x="-42" y="-7" width="12" height="14" rx="2" fill="#91aabc"/><rect x="30" y="-7" width="12" height="14" rx="2" fill="#91aabc"/>
+</g></g><g transform="translate(130 91)">
+<rect x="-29" y="22" width="58" height="10" rx="2" fill="#91aabc"/>
+<g transform="rotate(24)">
+<circle r="35" stroke-width="9" fill="#d3ebea"/><circle r="35" stroke-width="5" stroke="url(#metal)"/>
+<path d="M-34 0H34" stroke-width="6"/>
+<ellipse cx="6" rx="17" ry="29" fill="#18314a"/><ellipse cx="1" rx="17" ry="29" fill="#167d7a"/><ellipse cx="-6" rx="17" ry="29" fill="url(#metal)"/><ellipse cx="-6" rx="12" ry="23" fill="#167d7a"/>
+<circle cx="-6" cy="0" r="6" fill="#ffac51"/>
+<rect x="-42" y="-7" width="12" height="14" rx="2" fill="#91aabc"/><rect x="30" y="-7" width="12" height="14" rx="2" fill="#91aabc"/>
+</g></g><g transform="translate(350 91)">
+<rect x="-29" y="22" width="58" height="10" rx="2" fill="#91aabc"/>
+<g transform="rotate(-24)">
+<circle r="35" stroke-width="9" fill="#d3ebea"/><circle r="35" stroke-width="5" stroke="url(#metal)"/>
+<path d="M-34 0H34" stroke-width="6"/>
+<ellipse cx="6" rx="17" ry="29" fill="#18314a"/><ellipse cx="1" rx="17" ry="29" fill="#167d7a"/><ellipse cx="-6" rx="17" ry="29" fill="url(#metal)"/><ellipse cx="-6" rx="12" ry="23" fill="#167d7a"/>
+<circle cx="-6" cy="0" r="6" fill="#ffac51"/>
+<rect x="-42" y="-7" width="12" height="14" rx="2" fill="#91aabc"/><rect x="30" y="-7" width="12" height="14" rx="2" fill="#91aabc"/>
+</g></g><g transform="translate(240 142)">
+<rect x="-29" y="22" width="58" height="10" rx="2" fill="#91aabc"/>
+<g transform="rotate(0)">
+<circle r="35" stroke-width="9" fill="#d3ebea"/><circle r="35" stroke-width="5" stroke="url(#metal)"/>
+<path d="M-34 0H34" stroke-width="6"/>
+<ellipse cx="6" rx="17" ry="29" fill="#18314a"/><ellipse cx="1" rx="17" ry="29" fill="#167d7a"/><ellipse cx="-6" rx="17" ry="29" fill="url(#metal)"/><ellipse cx="-6" rx="12" ry="23" fill="#167d7a"/>
+<circle cx="-6" cy="0" r="6" fill="#ffac51"/>
+<rect x="-42" y="-7" width="12" height="14" rx="2" fill="#91aabc"/><rect x="30" y="-7" width="12" height="14" rx="2" fill="#91aabc"/>
+</g></g>
+<path d="M64 78Q80 38 120 34M417 78Q401 38 360 34" marker-end="url(#arr)"/>
 </svg>

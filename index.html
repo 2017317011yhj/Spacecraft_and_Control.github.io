@@ -49,7 +49,7 @@ em{color:#315afd;font:inherit}
 
 .row{padding:44px 0 24px}.row h2{font-size:34px;font-weight:680}
 .grid{gap:18px}article{border-color:#e8edf6;box-shadow:0 5px 22px #2f4e930a}
-figure img{height:154px}figure{background-image:linear-gradient(120deg,#ffffff52,transparent)}
+figure img{height:154px;padding:6px 12px}figure{background-image:linear-gradient(120deg,#ffffff52,transparent)}
 article:nth-child(1) figure{background-color:#c3eaff;color:#1763dc}
 article:nth-child(2) figure{background-color:#e6dcff;color:#7242df}
 article:nth-child(3) figure{background-color:#bdf6e5;color:#068677}
@@ -111,11 +111,14 @@ header .cta:hover{background:#d3faee}
 @media(prefers-reduced-motion:reduce){.stars i{animation:none;opacity:.55}}
 .grid{gap:28px}
 .grid article{background:#e0e4e8;border:1.5px solid #768291;box-shadow:0 4px 0 #303e521c,0 8px 18px #19283710;border-radius:16px}
-.grid article figure{border-bottom:1px solid #83929f;filter:saturate(.52) brightness(.87)}
+.grid article figure{border-bottom:1px solid #83929f;filter:none}
 .grid article section{padding:24px}
 .grid article button{color:#155246}
 @media(max-width:760px){.grid{gap:22px}.grid article section{padding:19px}}
-nav svg{filter:none}nav{padding:9px 0} .hero h1{margin-top:0}@media(max-width:760px){nav svg{width:55px;height:46px}footer strong{font-size:12px}}</style>
+nav svg{filter:none}nav{padding:9px 0} .hero h1{margin-top:0}@media(max-width:760px){nav svg{width:55px;height:46px}footer strong{font-size:12px}}.grid article figure{background-color:color-mix(in srgb,var(--bg) 56%,#dde3e8);background-image:radial-gradient(#1a365319 .8px,transparent 1px);background-size:12px 12px}
+.grid figure small{top:9px;left:12px;font-size:10px;color:#40546b}
+@media(max-width:430px){.grid figure small{top:4px;left:7px}}
+</style>
 <header id="about"><div class="stars" aria-hidden="true"></div><canvas aria-hidden="true"></canvas><canvas id="flight" aria-hidden="true"></canvas><svg class="buddy" viewBox="0 0 480 340" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><clipPath id="chin"><rect width="480" height="294"/></clipPath></defs><g clip-path="url(#chin)"><g id="look"><g transform="translate(0 37)"><g class="float" stroke="#192123" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
 <path fill="#ffdb8c" d="M195 64Q237 9 271 13Q300 15 318 76Q370 66 386 91Q397 109 372 149Q417 158 419 180Q421 199 389 219Q412 235 389 248L341 247Z"/>

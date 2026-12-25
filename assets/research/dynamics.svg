@@ -1,12 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" fill="none" stroke="#7242df" stroke-width="1.7">
-<g transform="translate(150 100) rotate(-22)">
-<circle r="42" fill="white"/>
-<ellipse rx="42" ry="14"/>
-<ellipse rx="20" ry="42"/>
-<ellipse rx="143" ry="59" transform="rotate(0)"/>
-<ellipse rx="143" ry="59" transform="rotate(16)"/>
-<ellipse rx="143" ry="59" transform="rotate(32)"/>
-<circle cx="143" r="7" fill="#7242df"/>
-<circle cx="-137" cy="17" r="6" fill="#7242df"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" fill="none" stroke="#18314a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<title>Orbital motion and the relative position of two spacecraft</title>
+<defs>
+<pattern id="cells" width="10" height="8" patternUnits="userSpaceOnUse"><rect width="10" height="8" fill="#6550ae" stroke="#c9ecff" stroke-width=".7"/><path d="M2 0V8" stroke="white" opacity=".45" stroke-width=".6"/></pattern>
+<linearGradient id="metal"><stop stop-color="#abbdcc"/><stop offset=".35" stop-color="white"/><stop offset=".7" stop-color="#edf5ff"/><stop offset="1" stop-color="#90a4b7"/></linearGradient>
+<marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#18314a" stroke="none"/></marker>
+</defs>
+<g stroke="#6550ae" opacity=".28" stroke-width="1.4"><path d="M48 53h8m-4 -4v8"/><path d="M426 145h8m-4 -4v8"/><path d="M76 161h8m-4 -4v8"/><path d="M389 31h8m-4 -4v8"/><path d="M262 14h8m-4 -4v8"/><path d="M24 123h8m-4 -4v8"/><path d="M452 65h8m-4 -4v8"/></g>
+
+<defs><clipPath id="globe"><circle cx="195" cy="104" r="61"/></clipPath></defs>
+<g transform="rotate(-16 195 104)">
+<ellipse cx="195" cy="104" rx="168" ry="59" stroke="#6550ae" stroke-width="2.6"/>
+<ellipse cx="236" cy="104" rx="180" ry="78" transform="rotate(16 195 104)" stroke-dasharray="5 6" opacity=".7"/></g>
+<circle cx="195" cy="104" r="66" fill="#dce4ff"/><circle cx="195" cy="104" r="61" fill="#6550ae"/>
+<g clip-path="url(#globe)" stroke="none">
+<path fill="#b7d4eb" d="M130 70L163 41L193 47L183 62L196 68L187 82L166 91L167 105L180 113L197 109L214 124L202 142L190 167L182 145L172 128L177 117L151 99ZM223 46L249 64L258 99L248 118L234 110L231 98L212 92L216 76L208 69Z"/>
+<g stroke="white" opacity=".4" stroke-width="1" fill="none" transform="rotate(20 195 104)"><ellipse cx="195" cy="104" rx="28" ry="61"/><ellipse cx="195" cy="104" rx="61" ry="22"/><path d="M195 43V165M134 104H256"/></g></g>
+<path d="M27 104A168 59 0 0 0 363 104" transform="rotate(-16 195 104)" stroke="#fcfafc" stroke-width="4"/>
+<path d="M27 104A168 59 0 0 0 363 104" transform="rotate(-16 195 104)" stroke="#6550ae" stroke-width="2"/>
+<path d="M195 104L355 58L403 133Z" stroke-dasharray="4 4" opacity=".8"/><circle cx="195" cy="104" r="4" fill="#f6fcff"/>
+<path d="M363 73L391 114" marker-end="url(#arr)" stroke-width="2.5"/>
+<g transform="translate(355 58) rotate(-24) scale(0.48)"><path d="M0 -55V55" stroke-width="7"/><g transform="scale(1 1)"><g transform="translate(0 60)"><rect x="-19" y="-24" width="38" height="48" rx="1" fill="url(#cells)"/><path d="M0 -24v48M-19 0h38" stroke="#c3e0ff" stroke-width="1"/></g></g>
+<g transform="scale(1 -1)"><g transform="translate(0 60)"><rect x="-19" y="-24" width="38" height="48" rx="1" fill="url(#cells)"/><path d="M0 -24v48M-19 0h38" stroke="#c3e0ff" stroke-width="1"/></g></g><path d="M-31-25L-18-34H31L20-25Z" fill="#f6fcff"/><path d="M20-25L31-34V19L20 28Z" fill="#91aabc"/><rect x="-31" y="-25" width="51" height="53" rx="2" fill="#ffac51"/><circle cx="-6" cy="1" r="18" fill="url(#metal)"/><circle cx="-6" cy="1" r="11" fill="#18314a"/><circle cx="-9" cy="-2" r="4" fill="#8cdcec"/><path d="M31 0h12v-12m0 12v12"/></g><g transform="translate(403 133) rotate(31) scale(0.5)"><path d="M0 -55V55" stroke-width="7"/><g transform="scale(1 1)"><g transform="translate(0 60)"><rect x="-19" y="-24" width="38" height="48" rx="1" fill="url(#cells)"/><path d="M0 -24v48M-19 0h38" stroke="#c3e0ff" stroke-width="1"/></g></g>
+<g transform="scale(1 -1)"><g transform="translate(0 60)"><rect x="-19" y="-24" width="38" height="48" rx="1" fill="url(#cells)"/><path d="M0 -24v48M-19 0h38" stroke="#c3e0ff" stroke-width="1"/></g></g><path d="M-31-25L-18-34H31L20-25Z" fill="#f6fcff"/><path d="M20-25L31-34V19L20 28Z" fill="#91aabc"/><rect x="-31" y="-25" width="51" height="53" rx="2" fill="#ffac51"/><circle cx="-6" cy="1" r="18" fill="url(#metal)"/><circle cx="-6" cy="1" r="11" fill="#18314a"/><circle cx="-9" cy="-2" r="4" fill="#8cdcec"/><path d="M31 0h12v-12m0 12v12"/></g>
+<path d="M287 153Q334 129 350 104" marker-end="url(#arr)"/>
 </svg>
