@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ page.title | escape }} · HJY</title>
+<title>{{ page.title | escape }} · Spacecraft Dynamics</title><link rel="icon" type="image/svg+xml" href="{{ '/assets/dino-orbit.svg' | relative_url }}">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fafbfc;color:#10203a;font:16px/1.7 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}a{text-decoration:none;color:inherit}a:hover{color:#2864bc}
 nav,footer,.bar,.topics,.meta{display:flex;align-items:center;gap:24px}
@@ -79,11 +79,25 @@ footer{color:#37404b}
 .topics,.entry,footer{border-color:#a2aab3}.entry p,.entry time,.meta{color:#343d49}.entry:hover h2{color:#25614d}
 .thumb{filter:saturate(.36) brightness(.82)}
 article{color:#333942}article strong{background:linear-gradient(transparent 66%,#bddacc 66%)}figure{background:#364350}
-article{color:#222c38}article a{color:#164d47}article strong{background:linear-gradient(transparent 66%,#a2c7bb 66%)}</style>
-<body id="top"><nav><a class="brand" href="{{ '/' | relative_url }}"><svg width="34" height="34" viewBox="-21 -21 42 42" aria-hidden="true"><circle r="14" fill="#305bff"/><ellipse rx="22" ry="6" transform="rotate(-38)" fill="none" stroke="#73dfff" stroke-width="3"/><circle cx="14" cy="-12" r="4" fill="#ff845c"/></svg>HJY</a><a href="{{ '/' | relative_url }}#research">Research</a><a href="{{ '/blog/' | relative_url }}">Blog</a><a href="https://github.com/2017317011yhj">GitHub ↗</a></nav>
+article{color:#222c38}article a{color:#164d47}article strong{background:linear-gradient(transparent 66%,#a2c7bb 66%)}nav svg{filter:none}nav{padding:9px 0} .hero h1{margin-top:0}@media(max-width:760px){nav svg{width:55px;height:46px}footer strong{font-size:12px}}</style>
+<body id="top"><nav><a aria-label="Home" class="brand" href="{{ '/' | relative_url }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 90" width="68" height="56" aria-hidden="true">
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-23 54 49)"><ellipse cx="54" cy="49" rx="54" ry="15" stroke="#172932" stroke-width="7"/><ellipse cx="54" cy="49" rx="54" ry="15" stroke="#a5deff" stroke-width="3.7"/></g>
+<g stroke="#172932" stroke-width="3.6">
+<path fill="#ffda86" d="M39 19Q56 -5 65 17Q84 12 82 32Q98 39 84 53L58 45Z"/>
+<path fill="#85dfbc" d="M21 46C21 6 83 4 84 45Q89 76 57 78C34 80 23 70 21 61Q13 55 21 46Z"/>
+<path d="M33 71Q33 55 46 53H58Q73 58 69 73Q50 82 33 71" fill="#ffecb5" stroke="none"/>
+<path fill="white" stroke-width="2.5" d="M27 51Q31 65 36 52M60 52Q65 65 69 51"/>
+<path d="M24 50Q46 54 72 50" stroke-width="3"/>
+</g>
+<g fill="#14262b"><circle cx="36" cy="42" r="3.1"/><circle cx="62" cy="42" r="3.1"/></g>
+<path d="M26 46h4m39 0h4" stroke="#ff9c99" stroke-width="4"/>
+<g transform="rotate(-23 54 49)"><path d="M0 49a54 15 0 0 0 108 0" stroke="#172932" stroke-width="7"/><path d="M0 49a54 15 0 0 0 108 0" stroke="#a5deff" stroke-width="3.7"/></g>
+<circle cx="91" cy="44" r="6" fill="#ff966b" stroke="#172932" stroke-width="2.5"/>
+</g></svg></a><a href="{{ '/' | relative_url }}#research">Research</a><a href="{{ '/blog/' | relative_url }}">Blog</a><a href="https://github.com/2017317011yhj">GitHub ↗</a></nav>
 <main>{% if page.collection == "notes" %}<article><div class="meta">
 {% for item in site.data.topics %}{% if item.name == page.topic %}<a class="tag" href="{{ '/blog/topic/' | append: item.id | append: '/' | relative_url }}">{{ item.name }}</a>{% endif %}{% endfor %}{{ page.date | date: "%Y. %m. %d" }}</div>
 <h1>{{ page.title | escape }}</h1>{% if page.url == "/blog/orbit/" %}{% capture demo %}{% include fall.html %}<h2{% endcapture %}{{ content | replace_first: "<h2", demo }}{% else %}{{ content }}{% endif %}
 <a href="{{ '/blog/' | relative_url }}">← 전체 글 보기</a></article>
 {% else %}<div class="bar"><h1>{% if page.topic %}{{ page.topic }}{% else %}연구 노트{% endif %}</h1><input type="search" id="find" placeholder="글 검색" aria-label="현재 목록에서 제목과 본문 검색"></div>{{ content }}{% endif %}</main>
-<footer><a href="{{ '/' | relative_url }}">HJY · Spacecraft Dynamics</a><a href="#top">맨 위로 ↑</a></footer></body></html>
+<footer><a href="{{ '/' | relative_url }}">Spacecraft Dynamics</a><a href="#top">맨 위로 ↑</a></footer></body></html>
