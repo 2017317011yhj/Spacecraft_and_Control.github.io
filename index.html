@@ -402,7 +402,7 @@ function follow(dt){
 function frame(now){
  const elapsed=Math.max(0,now-last),dt=Math.min(50,elapsed);last=now;
  spin=(spin+elapsed/600000)%1;if(now-lastEarth>100&&!document.hidden&&banner.getBoundingClientRect().bottom>0){drawEarth();lastEarth=now}
- follow(dt);phase+=(phase>4.56||phase<2.5?.0016:.00019)*dt;
+ follow(dt);phase+=2*Math.PI*dt/45000;
  phase%=2*Math.PI;orbit(phase);
  if(!paused)raf=requestAnimationFrame(frame)
 }
