@@ -1,0 +1,21 @@
+<figure>
+<figcaption>위성이 접선에서 멀어지는 거리</figcaption>
+<svg viewBox="0 0 320 140" role="img" aria-label="같은 시간 동안 직선으로 이동한 위치와 원궤도 위 위치 비교. 수직 간격을 확대함">
+<path d="M18 32H302" stroke="#acbdd4" stroke-dasharray="4 4"/>
+<path d="M18 32Q158 32 298 122" fill="none" stroke="#68c6ff" stroke-width="2"/>
+<g fill="#c8ddf9" font-size="11"><text x="18" y="19">접선</text><text x="145" y="95">원궤도</text></g>
+<g id="position"><path stroke="#ffc277" id="gap"/><circle r="4" fill="#edf5ff"/><circle id="sat" r="6" fill="#ffab60"/></g></svg>
+<label for="seconds">경과 시간　<output id="result"></output></label>
+<input id="seconds" type="range" min="0" max="3" value="1" step=".1">
+<small>궤도 반지름 7,000 km · 수직 간격을 확대해 표시했습니다.</small>
+<script>
+const slider=document.getElementById('seconds');
+slider.oninput=()=>{
+ const t=Number(slider.value),y=10*t*t;
+ document.getElementById('position').setAttribute('transform','translate('+(18+280*t/3)+' 32)');
+ document.getElementById('gap').setAttribute('d','M0 0V'+y);
+ document.getElementById('sat').setAttribute('cy',y);
+ document.getElementById('result').textContent=t.toFixed(1)+'초  ·  '+(7000000*(1-Math.cos(Math.sqrt(3.986004418e14/7000000**3)*t))).toFixed(1)+' m';
+};
+slider.oninput();
+</script></figure>
