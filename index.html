@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spacecraft Dynamics &amp; Control | HJY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8f6;color:#102844;font:17px/1.6 Arial,sans-serif}
+main{width:min(1160px,90%);margin:auto}
+header,footer,nav,.brand{display:flex;align-items:center;justify-content:space-between;gap:24px}
+header,footer{padding:22px 0;border-bottom:1px solid #cad4db}
+.brand{gap:10px;font-size:21px;font-weight:bold;letter-spacing:-1px}
+a{color:inherit;text-decoration:none;font-size:15px}
+a:hover,summary:hover{color:#b44213}
+.hero{display:grid;grid-template-columns:52% 48%;align-items:center;padding:70px 0 76px}
+small,b{font:600 12px/1.5 monospace;letter-spacing:1.6px;color:#30617c}
+small:before{content:"";display:inline-block;background:#eb662b;width:8px;height:8px;margin-right:10px}
+h1{font-size:clamp(48px,6.35vw,85px);letter-spacing:-.065em;line-height:1;margin:22px 0}
+p{color:#496077;max-width:48ch}
+.cta{display:inline-flex;background:#112c49;color:white;border-radius:5px;padding:12px 21px;gap:27px;margin-top:14px}
+.cta:hover{background:#245577;color:white}
+figure{margin:0;background:radial-gradient(#e0ebf1,transparent 69%)}
+svg{display:block;width:100%}
+section{border-top:1px solid #acbdca;padding:35px 0 70px}
+h2{font-size:36px;letter-spacing:-1.5px;margin:0 0 22px}
+details{border-top:1px solid #cad4db;padding:20px 0}
+summary{cursor:pointer;display:flex;align-items:center;gap:4%;font-size:clamp(19px,2.3vw,28px);line-height:1.25;letter-spacing:-.03em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";margin-left:auto;color:#bb4918}
+details[open] summary:after{content:"−"}
+details p{max-width:68ch;margin:15px 0 0 calc(4% + 18px)}
+footer{border-top:1px solid #cad4db;font-size:14px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:45px 0 15px;gap:16px}h1{font-size:11.8vw}nav{gap:15px}figure{max-width:480px;margin:auto}details p{margin-left:0}header{padding:15px 0}}
+</style>
+<main id="top">
+<header><a class="brand" href="#top"><svg style="width:38px" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="#112c49"/><ellipse cx="20" cy="20" rx="21" ry="6" transform="rotate(-35 20 20)" stroke="#ed6b30" stroke-width="2" fill="none"/></svg>HJY</a>
+<nav><a href="#research">Research</a><a href="https://github.com/2017317011yhj">GitHub ↗</a></nav></header>
+<div class="hero"><div>
+<small>DOCTORAL RESEARCH</small>
+<h1>Spacecraft<br>Dynamics<br>&amp; Control</h1>
+<p>I study how spacecraft approach, capture, and release objects in orbit. My work combines orbital mechanics, robotic manipulation, and attitude control.</p>
+<a class="cta" href="#research">Explore research <span>↓</span></a></div>
+<figure>
+<svg viewBox="0 0 540 480" role="img" aria-label="Illustration of a satellite passing above a wireframe globe">
+<defs>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#a4baca"/></pattern>
+<pattern id="panel" width="10" height="8" patternUnits="userSpaceOnUse"><rect width="10" height="8" fill="#1e4266" stroke="#a6cadc"/></pattern>
+<radialGradient id="sea" cx=".28" cy=".24" r=".85"><stop stop-color="#fff"/><stop offset="1" stop-color="#b0cfdf"/></radialGradient>
+</defs>
+<rect width="540" height="480" fill="url(#grid)" opacity=".56"/>
+<g transform="translate(270 240)" fill="none" stroke="#557e99">
+<circle r="199" stroke-dasharray="2 6"/>
+<path d="M-255 0H255M0 -227V227" opacity=".35"/>
+<ellipse rx="230" ry="86" transform="rotate(49)" stroke-dasharray="5 6"/>
+<g transform="rotate(-32)"><ellipse rx="264" ry="96" stroke="#e76227" stroke-width="2"/></g>
+<g transform="rotate(19)" stroke-width=".75"><circle r="134" fill="url(#sea)"/><ellipse cy="-129.43406072273515" rx="34.68175204373778" ry="5.176380902050415"/><ellipse cy="-116.04740410711477" rx="67.00000000000001" ry="10.000000000000002"/><ellipse cy="-94.75230867899737" rx="94.75230867899738" ry="14.142135623730951"/><ellipse cy="-66.99999999999999" rx="116.04740410711479" ry="17.320508075688775"/><ellipse cy="-34.68175204373778" rx="129.43406072273515" ry="19.318516525781366"/><ellipse cy="0" rx="134" ry="20"/><ellipse cy="34.68175204373778" rx="129.43406072273515" ry="19.318516525781366"/><ellipse cy="66.99999999999999" rx="116.04740410711479" ry="17.320508075688775"/><ellipse cy="94.75230867899737" rx="94.75230867899738" ry="14.142135623730951"/><ellipse cy="116.04740410711477" rx="67.00000000000001" ry="10.000000000000002"/><ellipse cy="129.43406072273515" rx="34.68175204373778" ry="5.176380902050415"/><ellipse rx="34.68175204373778" ry="134"/><ellipse rx="66.99999999999999" ry="134"/><ellipse rx="94.75230867899737" ry="134"/><ellipse rx="116.04740410711477" ry="134"/><ellipse rx="129.43406072273515" ry="134"/><path d="M0 -150V150"/></g>
+<g transform="rotate(-32)" stroke="#e76227"><path d="M-264 0A264 96 0 0 0 264 0" stroke-width="2.5"/><circle cx="-184" cy="68.85" r="6" fill="#e76227"/></g>
+<g transform="translate(187 -146) rotate(22)" stroke="#112c49" stroke-width="2">
+<path d="M-29 0H29M0 -16V-32"/><circle cy="-32" r="3" fill="#ed642b"/>
+<path d="M-69 -12h46v24h-46zM23 -12h46v24h-46z" fill="url(#panel)"/>
+<rect x="-15" y="-18" width="30" height="36" fill="#fff"/><path d="M-15 8H15V18H-15Z" fill="#ed642b"/><circle cy="-5" r="6" fill="#254963"/>
+</g></g></svg></figure></div>
+<section id="research"><h2>Research areas</h2>
+<details open><summary><b>01</b>Robotic capture in orbit</summary><p>How can a spacecraft safely grasp a tumbling target? I study how the target’s rotation and the reach of robotic arms shape the approach trajectory and the timing of capture.</p></details>
+<details><summary><b>02</b>Orbital and multibody dynamics</summary><p>What determines the orbit of each spacecraft after release? I couple orbital propagation with multibody simulation to trace how contact forces during capture and grasping change each spacecraft’s motion.</p></details>
+<details><summary><b>03</b>Spacecraft attitude control</summary><p>I develop steering laws for single-gimbal control moment gyroscopes. I study how pairs of gyroscopes can share angular momentum while respecting limits on gimbal rates and accelerations.</p></details>
+<details><summary><b>04</b>Flight software simulation</summary><p>I use processor-in-the-loop simulation to test how onboard guidance and control software handles the timing of sensor updates and actuator commands during close approaches.</p></details>
+</section>
+<footer>HJY · Spacecraft Dynamics <a href="#top">Back to top ↑</a></footer></main></html>
