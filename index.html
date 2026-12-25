@@ -202,8 +202,38 @@ const head=buddy.querySelector('#look'),eyes=buddy.querySelectorAll('.gaze');
 let tx=0,ty=0,hx=0,hy=0,ex=0,ey=0;
 const mouth=document.querySelector('#mouth'),lip=document.querySelector('#lip'),tongue=document.querySelector('#tongue'),teeth=document.querySelector('#teeth');
 let appetite=0,opening=0;
-function center(){tx=ty=appetite=0}
+const cheeks=buddy.querySelectorAll('ellipse[fill="#ffb7b8"]');
+let pointer=null,bitten=null,armed=true;
+function release(){
+ banner.style.removeProperty('cursor');
+ bitten=null;
+}
+function center(){tx=ty=appetite=0;pointer=null;armed=true;release()}
+document.addEventListener('visibilitychange',center);
+window.addEventListener('resize',center);
+function biteTarget(){
+ if(!pointer)return appetite;
+ const now=performance.now();
+ if(bitten){
+  const age=now-bitten.start;
+  if(age<550){
+   const t=Math.min(1,age/115);
+   if(t>.45)banner.style.cursor='none';
+   return bitten.from*(1-t*t*(3-2*t));
+  }
+  release();
+ }
+ if(armed&&opening>.32){
+  const matrix=mouth.getScreenCTM();
+  if(matrix&&mouth.isPointInFill(pointer.matrixTransform(matrix.inverse()))){
+   bitten={start:now,from:opening,x:pointer.x,y:pointer.y};
+   armed=false;
+  }
+ }
+ return appetite;
+}
 function smile(u){
+ cheeks.forEach((c,i)=>c.setAttribute('transform','translate('+((i?1:-1)*6*u)+' '+(-10*u)+')'));
  const y=208-13*u;
  const top='M109 '+y+' Q207 '+(y+9-20*u)+' 324 '+y;
  lip.setAttribute('d',top);
@@ -216,6 +246,9 @@ banner.addEventListener('pointermove',e=>{
  if(paused||e.pointerType==='touch')return;
  const b=buddy.getBoundingClientRect();
  const dx=(e.clientX-b.left)/b.width*480-217,dy=(e.clientY-b.top)/b.height*340-209;
+ pointer=new DOMPoint(e.clientX,e.clientY);
+ if(bitten&&Math.hypot(pointer.x-bitten.x,pointer.y-bitten.y)>12)release();
+ if(Math.abs(dx)>116||dy< -28||dy>46)armed=true;
  const distance=Math.hypot(dx,dy,115);
  const proximity=Math.max(0,1-Math.max(0,Math.hypot(dx,dy-16)-28)/250);
  appetite=proximity*proximity*(3-2*proximity);
@@ -227,9 +260,10 @@ window.addEventListener('blur',center);
 window.addEventListener('scroll',center,{passive:true});
 function follow(dt){
  const quick=1-Math.exp(-dt/65),slow=1-Math.exp(-dt/205);
- if(opening!==appetite){
-  opening+=(appetite-opening)*(1-Math.exp(-dt/110));
-  if(Math.abs(opening-appetite)<.001)opening=appetite;
+ const target=biteTarget();
+ if(opening!==target){
+  opening=bitten?target:opening+(target-opening)*(1-Math.exp(-dt/110));
+  if(Math.abs(opening-target)<.001)opening=target;
   smile(opening);
  }
  ex+=(tx-ex)*quick;ey+=(ty-ey)*quick;
