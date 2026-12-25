@@ -101,8 +101,8 @@ header:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:min(
 <path fill="#88dfbd" d="M86 256Q84 252 89 245Q51 220 80 186C79 94 143 48 228 48C325 48 383 111 382 201Q394 248 382 256Z"/>
 <path fill="#ffebaf" d="M143 256Q151 228 191 217H267Q304 228 310 256Z"/>
 <path fill="#88dfbd" stroke="none" d="M83 181Q204 153 337 177L315 216H93Z"/>
-<path fill="white" d="M120 210Q136 254 154 212M278 212Q296 254 312 210"/>
-<path d="M109 208Q207 217 324 208" fill="none"/>
+<path id="mouth" fill="#67323d" stroke-width="6"/><path id="tongue" fill="#ff929b" stroke="none"/><path id="teeth" fill="white" d="M120 210Q136 254 154 212M278 212Q296 254 312 210"/>
+<path id="lip" d="M109 208Q207 217 324 208" fill="none"/>
 <g transform="translate(157 172)" stroke="none"><ellipse cx="-43" cy="14" rx="14" ry="10" fill="#ffb7b8"/><g class="gaze"><circle class="eye" r="9.5" fill="#161b1e"/></g></g><g transform="translate(276 172)" stroke="none"><ellipse cx="43" cy="14" rx="14" ry="10" fill="#ffb7b8"/><g class="gaze"><circle class="eye" r="9.5" fill="#161b1e"/></g></g>
 </g></g></g></g>
 <g id="paws" fill="#88dfbd" stroke="#192123" stroke-width="8" stroke-linecap="round">
@@ -163,8 +163,6 @@ function sky(){
 
  const angle=m?1.19:.75,A=1.18,B=.56;
  g.rotate(angle);g.lineWidth=1/r;g.strokeStyle='#47536299';
- const edge=Math.acos(Math.sqrt((1-B*B)/(A*A-B*B)));
- g.beginPath();g.ellipse(0,0,A,B,0,Math.PI-edge,2*Math.PI+edge);g.stroke();
  const layer=document.querySelector('#flight'),ctx=layer.getContext('2d');
  layer.width=c.width;layer.height=c.height;
  orbit=t=>{
@@ -202,12 +200,25 @@ let raf,paused=reduced.matches,phase=Math.PI+.38,last=0;
 const banner=document.querySelector('header'),buddy=banner.querySelector('.buddy');
 const head=buddy.querySelector('#look'),eyes=buddy.querySelectorAll('.gaze');
 let tx=0,ty=0,hx=0,hy=0,ex=0,ey=0;
-function center(){tx=ty=0}
+const mouth=document.querySelector('#mouth'),lip=document.querySelector('#lip'),tongue=document.querySelector('#tongue'),teeth=document.querySelector('#teeth');
+let appetite=0,opening=0;
+function center(){tx=ty=appetite=0}
+function smile(u){
+ const y=208-13*u;
+ const top='M109 '+y+' Q207 '+(y+9-20*u)+' 324 '+y;
+ lip.setAttribute('d',top);
+ mouth.setAttribute('d',top+' Q216 '+(217+78*u)+' 109 '+y+'Z');
+ teeth.setAttribute('transform','translate(0 '+(-17*u)+')');
+ tongue.setAttribute('d','M168 '+(212+26*u)+' Q216 '+(212-3*u)+' 265 '+(212+26*u)+' Q216 '+(212+43*u)+' 168 '+(212+26*u));
+ mouth.style.opacity=tongue.style.opacity=Math.min(1,u*5);
+}
 banner.addEventListener('pointermove',e=>{
  if(paused||e.pointerType==='touch')return;
  const b=buddy.getBoundingClientRect();
  const dx=(e.clientX-b.left)/b.width*480-217,dy=(e.clientY-b.top)/b.height*340-209;
  const distance=Math.hypot(dx,dy,115);
+ const proximity=Math.max(0,1-Math.max(0,Math.hypot(dx,dy-16)-28)/250);
+ appetite=proximity*proximity*(3-2*proximity);
  tx=dx/distance;ty=dy/distance;
 });
 banner.addEventListener('pointerleave',center);
@@ -216,6 +227,11 @@ window.addEventListener('blur',center);
 window.addEventListener('scroll',center,{passive:true});
 function follow(dt){
  const quick=1-Math.exp(-dt/65),slow=1-Math.exp(-dt/205);
+ if(opening!==appetite){
+  opening+=(appetite-opening)*(1-Math.exp(-dt/110));
+  if(Math.abs(opening-appetite)<.001)opening=appetite;
+  smile(opening);
+ }
  ex+=(tx-ex)*quick;ey+=(ty-ey)*quick;
  hx+=(tx-hx)*slow;hy+=(ty-hy)*slow;
  head.setAttribute('transform','translate('+hx*4+' '+hy*3+') rotate('+hx*2.4+' 233 287)');
