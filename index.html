@@ -125,7 +125,7 @@ nav svg{filter:none}nav{padding:9px 0} .hero h1{margin-top:0}@media(max-width:76
 <path id="face" fill="#88dfbd" d="M86 256Q84 252 89 245Q51 220 80 186C79 94 143 48 228 48C325 48 383 111 382 201Q394 248 382 256Z"/>
 <path fill="#ffebaf" d="M143 256Q151 228 191 217H267Q304 228 310 256Z"/>
 <path fill="#88dfbd" stroke="none" d="M83 181Q204 153 337 177L315 216H93Z"/>
-<path id="mouth" fill="#67323d" stroke-width="6"/><path id="tongue" fill="#ff929b" stroke="none"/><path id="teeth" fill="white" d="M120 210Q136 254 154 212M278 212Q296 254 312 210"/>
+<path id="mouth" fill="#67323d" stroke-width="6"/><path id="tongue" fill="#ff929b" stroke="none"/><path id="teeth" stroke-width="5" fill="white" d="M120 210Q136 254 154 212M278 212Q296 254 312 210"/>
 <path id="lip" d="M109 208Q207 217 324 208" fill="none"/>
 <g transform="translate(157 172)" stroke="none"><ellipse cx="-43" cy="14" rx="14" ry="10" fill="#ffb7b8"/><path class="happy" d="M-14 4Q0 -16 14 4" fill="none" stroke="#192123" stroke-width="7" visibility="hidden"/><g class="gaze"><circle class="eye" r="9.5" fill="#161b1e"/></g></g><g transform="translate(276 172)" stroke="none"><ellipse cx="43" cy="14" rx="14" ry="10" fill="#ffb7b8"/><path class="happy" d="M-14 4Q0 -16 14 4" fill="none" stroke="#192123" stroke-width="7" visibility="hidden"/><g class="gaze"><circle class="eye" r="9.5" fill="#161b1e"/></g></g>
 </g></g></g></g>
@@ -307,8 +307,7 @@ function chew(age){
   c.setAttribute('rx',14+k*6);c.setAttribute('ry',10+k*3);
  });
  const y=208-lift;
- lip.setAttribute('d','M109 '+y+' Q207 '+(y+9+k*13)+' 324 '+y);
- teeth.setAttribute('transform','translate(0 '+(k*2-lift)+')');
+ setLip(y,9+k*13,0);
 }
 function release(){
  if(bitten){
@@ -353,13 +352,26 @@ function biteTarget(){
  }
  return appetite;
 }
+// Both tooth roots lie on the same quadratic curve as the upper lip.
+function setLip(y,bend,u){
+ const top='M109 '+y+' Q207 '+(y+bend)+' 324 '+y;
+ lip.setAttribute('d',top);
+ const point=t=>[109+196*t+19*t*t,y+2*bend*t*(1-t)];
+ const paths=[.19,.83].map(t=>{
+  const half=.07, a=point(t-half), b=point(t+half), mid=point(t);
+  const control=mid.map((v,i)=>2*v-(a[i]+b[i])/2);
+  const depth=17-9*Math.sin(Math.PI*u);
+  return 'M'+a+'Q'+control+' '+b+'Q'+mid[0]+' '+(mid[1]+2*depth)+' '+a+'Z';
+ });
+ teeth.setAttribute('d',paths.join(' '));
+ return top;
+}
 function smile(u){
  cheeks.forEach((c,i)=>c.setAttribute('transform','translate('+((i?1:-1)*6*u)+' '+(-10*u)+')'));
  const y=208-13*u;
- const top='M109 '+y+' Q207 '+(y+9-20*u)+' 324 '+y;
- lip.setAttribute('d',top);
+ const top=setLip(y,9-20*u,u);
  mouth.setAttribute('d',top+' Q216 '+(217+78*u)+' 109 '+y+'Z');
- teeth.setAttribute('transform','translate(0 '+(-17*u)+')');
+
  tongue.setAttribute('d','M168 '+(212+26*u)+' Q216 '+(212-3*u)+' 265 '+(212+26*u)+' Q216 '+(212+43*u)+' 168 '+(212+26*u));
  mouth.style.opacity=tongue.style.opacity=Math.min(1,u*5);
 }
@@ -423,5 +435,5 @@ function display(){cancelAnimationFrame(raf);
 }
 reduced.addEventListener('change',()=>{paused=reduced.matches;center();if(paused)follow(Infinity);display()});
 window.onresize=()=>{sky();orbit(phase)};
-window.onresize();display();
+smile(0);window.onresize();display();
 </script></html>
